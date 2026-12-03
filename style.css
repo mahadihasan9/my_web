@@ -1116,6 +1116,14 @@ button, input, textarea {
     padding: 10px 0;
 }
 
+.gh-updated {
+    margin-top: 8px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.3px;
+    color: var(--text-dim);
+}
+
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1.15fr;

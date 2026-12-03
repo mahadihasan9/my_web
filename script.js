@@ -245,75 +245,242 @@ document.addEventListener('DOMContentLoaded', () => {
     const githubStats = document.getElementById('githubStats');
 
     if (githubStats) {
+        const GH_USER = 'mahadihasan9';
+        const CACHE_KEY = 'gh-stats-cache-v1';
+        const numberFormat = new Intl.NumberFormat('en-US');
+
         const setStatText = (id, value) => {
             const el = document.getElementById(id);
-            if (el) el.textContent = value;
+            if (!el) return;
+            el.textContent = typeof value === 'number' ? numberFormat.format(value) : value;
+        };
+
+        const setUpdated = (iso) => {
+            const el = document.getElementById('ghUpdated');
+            if (!el) return;
+
+            if (!iso) {
+                el.textContent = '';
+                return;
+            }
+
+            const date = new Date(iso);
+            if (Number.isNaN(date.getTime())) {
+                el.textContent = '';
+                return;
+            }
+
+            el.textContent = `Updated ${date.toLocaleDateString('en-GB', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            })}`;
+        };
+
+        const normalizeLanguages = (languages) => {
+            if (!Array.isArray(languages)) return [];
+
+            return languages
+                .map(item => {
+                    if (Array.isArray(item)) {
+                        return { name: item[0], count: Number(item[1]) || 0 };
+                    }
+                    return { name: item && item.name, count: Number(item && item.count) || 0 };
+                })
+                .filter(item => item.name && item.count > 0);
         };
 
         const renderLanguages = (languages) => {
             const container = document.getElementById('ghLangs');
             if (!container) return;
 
-            if (!languages.length) {
+            const list = normalizeLanguages(languages);
+
+            if (!list.length) {
                 container.innerHTML = '<div class="gh-loading">No language data available.</div>';
                 return;
             }
 
-            const total = languages.reduce((sum, [, count]) => sum + count, 0) || 1;
+            const total = list.reduce((sum, item) => sum + item.count, 0) || 1;
 
-            container.innerHTML = languages.map(([name, count]) => {
-                const pct = Math.round((count / total) * 100);
+            container.innerHTML = list.map(item => {
+                const pct = Math.round((item.count / total) * 100);
                 return `<div class="gh-lang-row">
-                    <div class="gh-lang-meta"><span>${name}</span><span>${pct}%</span></div>
+                    <div class="gh-lang-meta"><span>${item.name}</span><span>${pct}%</span></div>
                     <div class="gh-lang-bar"><span style="width:${pct}%"></span></div>
                 </div>`;
             }).join('');
         };
 
-        fetch('https://api.github.com/users/mahadihasan9')
-            .then(response => {
-                if (!response.ok) throw new Error('stats');
-                return response.json();
-            })
-            .then(user => {
-                setStatText('ghRepos', user.public_repos ?? 0);
-                setStatText('ghFollowers', user.followers ?? 0);
-                setStatText('ghFollowing', user.following ?? 0);
-            })
-            .catch(() => {
-                setStatText('ghRepos', '—');
-                setStatText('ghFollowers', '—');
-                setStatText('ghFollowing', '—');
-            });
+        const renderStats = (data) => {
+            if (!data) return;
 
-        fetch('https://api.github.com/users/mahadihasan9/repos?per_page=100&sort=updated')
-            .then(response => {
-                if (!response.ok) throw new Error('repos');
-                return response.json();
-            })
-            .then(repos => {
-                const stars = repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
-                setStatText('ghStars', stars);
+            const user = data.user || data;
 
-                const counts = {};
-                repos.forEach(repo => {
-                    if (repo.language && !repo.fork) {
-                        counts[repo.language] = (counts[repo.language] || 0) + 1;
-                    }
-                });
+            setStatText('ghRepos', user.publicRepos ?? user.public_repos ?? 0);
+            setStatText('ghFollowers', user.followers ?? 0);
+            setStatText('ghFollowing', user.following ?? 0);
+            setStatText('ghStars', user.totalStars ?? user.stars ?? 0);
 
-                const languages = Object.entries(counts)
-                    .sort((a, b) => b[1] - a[1])
-                    .slice(0, 6);
+            renderLanguages(data.languages || []);
+            setUpdated(data.generatedAt || data.cachedAt);
+        };
 
-                renderLanguages(languages);
-            })
-            .catch(() => {
-                setStatText('ghStars', '—');
-                const container = document.getElementById('ghLangs');
-                if (container) {
-                    container.innerHTML = '<div class="gh-loading">Unable to load language data right now.</div>';
+        const cacheStats = (data) => {
+            try {
+                localStorage.setItem(CACHE_KEY, JSON.stringify({
+                    ...data,
+                    cachedAt: new Date().toISOString()
+                }));
+            } catch (e) {
+                /* localStorage may be unavailable */
+            }
+        };
+
+        const readCachedStats = () => {
+            try {
+                const raw = localStorage.getItem(CACHE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        };
+
+        const fromGitHubApi = async () => {
+            const [userRes, reposRes] = await Promise.all([
+                fetch(`https://api.github.com/users/${GH_USER}`, {
+                    headers: { Accept: 'application/vnd.github+json' }
+                }),
+                fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=updated`, {
+                    headers: { Accept: 'application/vnd.github+json' }
+                })
+            ]);
+
+            if (!userRes.ok || !reposRes.ok) {
+                throw new Error('GitHub API unavailable');
+            }
+
+            const user = await userRes.json();
+            const repos = await reposRes.json();
+
+            if (!Array.isArray(repos)) {
+                throw new Error('Unexpected GitHub response');
+            }
+
+            const counts = {};
+            repos.forEach(repo => {
+                if (repo.language && !repo.fork) {
+                    counts[repo.language] = (counts[repo.language] || 0) + 1;
                 }
             });
+
+            return {
+                generatedAt: new Date().toISOString(),
+                user: {
+                    publicRepos: user.public_repos ?? 0,
+                    followers: user.followers ?? 0,
+                    following: user.following ?? 0,
+                    totalStars: repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0)
+                },
+                languages: Object.entries(counts)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 6)
+                    .map(([name, count]) => ({ name, count }))
+            };
+        };
+
+        const fromFallbackApis = async () => {
+            const [reposRes, followersRes, starsRes] = await Promise.all([
+                fetch(`https://ungh.cc/users/${GH_USER}/repos`),
+                fetch(`https://img.shields.io/github/followers/${GH_USER}.json`),
+                fetch(`https://img.shields.io/github/stars/${GH_USER}.json`)
+            ]);
+
+            if (!reposRes.ok) {
+                throw new Error('Fallback repository API unavailable');
+            }
+
+            const reposData = await reposRes.json();
+            const repos = Array.isArray(reposData.repos) ? reposData.repos : [];
+
+            let followers = null;
+            if (followersRes.ok) {
+                const payload = await followersRes.json();
+                const parsed = Number(payload.value);
+                if (!Number.isNaN(parsed)) followers = parsed;
+            }
+
+            let totalStars = null;
+            if (starsRes.ok) {
+                const payload = await starsRes.json();
+                const parsed = Number(payload.value);
+                if (!Number.isNaN(parsed)) totalStars = parsed;
+            }
+
+            const cached = readCachedStats();
+
+            return {
+                generatedAt: new Date().toISOString(),
+                user: {
+                    publicRepos: repos.length,
+                    followers: followers ?? cached?.user?.followers ?? 0,
+                    following: cached?.user?.following ?? 0,
+                    totalStars: totalStars ?? repos.reduce((sum, repo) => sum + (repo.stars || 0), 0)
+                },
+                languages: cached?.languages || []
+            };
+        };
+
+        const loadStats = async () => {
+            // 1) Same-origin snapshot kept fresh by the scheduled GitHub Action.
+            try {
+                const res = await fetch(`github-stats.json?ts=${Date.now()}`, { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.user) {
+                        renderStats(data);
+                        cacheStats(data);
+                        return;
+                    }
+                }
+            } catch (e) {
+                /* try live sources next */
+            }
+
+            // 2) Live GitHub API (best data, but rate-limited per IP).
+            try {
+                const data = await fromGitHubApi();
+                renderStats(data);
+                cacheStats(data);
+                return;
+            } catch (e) {
+                /* try no-auth fallbacks next */
+            }
+
+            // 3) No-auth fallbacks so the section is never empty.
+            try {
+                const data = await fromFallbackApis();
+                renderStats(data);
+                cacheStats(data);
+                return;
+            } catch (e) {
+                /* fall back to last known good values */
+            }
+
+            // 4) Last known good values.
+            const cached = readCachedStats();
+            if (cached) {
+                renderStats(cached);
+                return;
+            }
+
+            setStatText('ghRepos', '—');
+            setStatText('ghFollowers', '—');
+            setStatText('ghFollowing', '—');
+            setStatText('ghStars', '—');
+            renderLanguages([]);
+        };
+
+        loadStats();
     }
 });

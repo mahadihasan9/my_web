@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-03T10:38:20.025Z",
+  "user": {
+    "login": "mahadihasan9",
+    "publicRepos": 28,
+    "followers": 3,
+    "following": 0,
+    "totalStars": 3
+  },
+  "languages": [
+    {
+      "name": "Python",
+      "count": 6
+    },
+    {
+      "name": "HTML",
+      "count": 3
+    },
+    {
+      "name": "Kotlin",
+      "count": 1
+    },
+    {
+      "name": "C",
+      "count": 1
+    },
+    {
+      "name": "Makefile",
+      "count": 1
+    },
+    {
+      "name": "C++",
+      "count": 1
+    }
+  ]
+}

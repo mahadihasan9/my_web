@@ -1,0 +1,35 @@
+name: Update GitHub stats
+
+on:
+  schedule:
+    # Refresh hourly; the script only commits when the numbers actually change.
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch GitHub stats
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-github-stats.mjs
+
+      - name: Commit updated stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- github-stats.json; then
+            echo "Stats are already up to date."
+          else
+            git add github-stats.json
+            git commit -m "Update GitHub stats"
+            git push
+          fi
