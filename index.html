@@ -13,10 +13,14 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mahdi-bin-iqbal.netlify.app/">
-    <meta property="og:title" content="Mahdi Bin Iqbal — Portfolio | backend Developer and automation and cybersecurity tester.">
-    <meta property="og:description" content="Mahdi Bin Iqbal — Portfolio | backend Developer and automation and cybersecurity tester.">
-    <meta property="og:image" content="about.jpg">
+    <meta property="og:url" content="https://mahadihasan9.github.io/my_web/">
+    <meta property="og:title" content="Mahdi Bin Iqbal — Portfolio | Backend Developer, Automation & Cybersecurity">
+    <meta property="og:description" content="Portfolio of Mahdi Bin Iqbal — Python backend developer, automation builder, and cybersecurity & penetration testing enthusiast.">
+    <meta property="og:image" content="https://mahadihasan9.github.io/my_web/about.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mahdi Bin Iqbal — Portfolio">
+    <meta name="twitter:description" content="Python backend developer, automation builder, and cybersecurity & penetration testing enthusiast.">
+    <meta name="twitter:image" content="https://mahadihasan9.github.io/my_web/about.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +29,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <div class="aurora-bg" aria-hidden="true">
+        <span class="aurora-blob blob-1"></span>
+        <span class="aurora-blob blob-2"></span>
+        <span class="aurora-blob blob-3"></span>
+        <span class="aurora-grid"></span>
+    </div>
 
     <header>
         <nav class="navbar" id="navbar">
@@ -70,7 +81,7 @@
                         I am a <span class="typed" id="typed"></span><span class="cursor"></span>
                     </div>
                     <p class="hero-bio">
-                        A developer focused on <strong>Python, backend architectures, automation, and cybersecurity & penetration testing</strong>. I build secure applications, explore systems like Linux and Docker, and continuously elevate my craft through hands-on work.
+                        A developer focused on <strong>Python, backend architectures, automation, and cybersecurity & penetration testing</strong>. I build secure applications, design Linux boot themes, tinker with kernels, and explore systems like Docker and ESP32 through hands-on work.
                     </p>
                     <div class="hero-actions">
                         <a href="#projects" class="btn btn-primary"><i class="fas fa-folder-open"></i> View Projects</a>
@@ -96,6 +107,27 @@
                 </div>
             </div>
         </section>
+
+        <div class="tech-marquee" aria-hidden="true">
+            <div class="tech-marquee-track">
+                <span><i class="fab fa-python"></i> Python</span>
+                <span><i class="fas fa-bolt"></i> FastAPI</span>
+                <span><i class="fas fa-pepper-hot"></i> Flask</span>
+                <span><i class="fab fa-docker"></i> Docker</span>
+                <span><i class="fab fa-linux"></i> Linux</span>
+                <span><i class="fab fa-android"></i> Kotlin</span>
+                <span><i class="fas fa-microchip"></i> ESP32</span>
+                <span><i class="fas fa-shield-halved"></i> Pentesting</span>
+                <span><i class="fab fa-python"></i> Python</span>
+                <span><i class="fas fa-bolt"></i> FastAPI</span>
+                <span><i class="fas fa-pepper-hot"></i> Flask</span>
+                <span><i class="fab fa-docker"></i> Docker</span>
+                <span><i class="fab fa-linux"></i> Linux</span>
+                <span><i class="fab fa-android"></i> Kotlin</span>
+                <span><i class="fas fa-microchip"></i> ESP32</span>
+                <span><i class="fas fa-shield-halved"></i> Pentesting</span>
+            </div>
+        </div>
 
         <section class="section section-alt" id="about">
             <div class="container">
@@ -335,6 +367,20 @@
                                 </div>
                                 <div class="skill-progress-bar"><span data-pct="85"></span></div>
                             </div>
+                            <div class="skill-item-row">
+                                <div class="skill-meta">
+                                    <span><i class="fas fa-snowflake"></i> GRUB & Ventoy Theming</span>
+                                    <span class="skill-pct">80%</span>
+                                </div>
+                                <div class="skill-progress-bar"><span data-pct="80"></span></div>
+                            </div>
+                            <div class="skill-item-row">
+                                <div class="skill-meta">
+                                    <span><i class="fas fa-microchip"></i> Kernel Builds & APatch</span>
+                                    <span class="skill-pct">70%</span>
+                                </div>
+                                <div class="skill-progress-bar"><span data-pct="70"></span></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -356,9 +402,32 @@
                     <button class="filter-btn" data-filter="library">Python Libraries</button>
                     <button class="filter-btn" data-filter="android">Android App</button>
                     <button class="filter-btn" data-filter="iot">IoT & Hardware</button>
+                    <button class="filter-btn" data-filter="themes">Boot Themes</button>
+                    <button class="filter-btn" data-filter="kernel">Kernel & Systems</button>
                 </div>
 
                 <div class="projects-grid">
+                    <article class="project-card reveal" data-category="themes">
+                        <div class="project-card-header">
+                            <div class="project-folder-icon"><i class="fas fa-snowflake"></i></div>
+                            <div class="project-meta-links">
+                                <a href="https://github.com/mahadihasan9/aurora-boot-themes" target="_blank" rel="noopener noreferrer" title="View Source on GitHub"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Aurora Boot Themes</h3>
+                            <p class="project-desc">
+                                Thirty-five anime-inspired boot designs for GRUB 2 and Ventoy, each with its own full-HD wallpaper. Includes a safe installer that validates, backs up, and rolls back, plus an optional random theme mode on every boot.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag accent-tag">Boot Themes</span>
+                                <span class="tag">GRUB 2</span>
+                                <span class="tag">Ventoy</span>
+                                <span class="tag">Linux</span>
+                            </div>
+                        </div>
+                    </article>
+
                     <article class="project-card reveal" data-category="android">
                         <div class="project-card-header">
                             <div class="project-folder-icon"><i class="fab fa-android"></i></div>
@@ -370,7 +439,7 @@
                         <div class="project-body">
                             <h3 class="project-title">IronWill — Habit Streak Tracker</h3>
                             <p class="project-desc">
-                                A privacy-focused Android app that combines a live streak counter, progressive goals, motivational insights, history tracking, and an optional PIN/disguise mode to support long-term personal growth.
+                                A privacy-focused Android habit tracker with a live streak counter, multiple timers, rank progression, motivational reminders, and encrypted backups. Optional PIN and app-disguise modes keep your data local and personal.
                             </p>
                             <div class="pypi-action-row">
                                 <a href="https://github.com/mahadihasan9/IronWill" target="_blank" rel="noopener noreferrer" class="pypi-doc-btn">
@@ -399,7 +468,7 @@
                         <div class="project-body">
                             <h3 class="project-title">cryzen — Python Encryption Library</h3>
                             <p class="project-desc">
-                                A specialized cryptographic library published on PyPI created to simplify robust data encryption, decryption, and secure key generation workflows in Python.
+                                A compact Python cryptography library that bundles three reversible ciphers (XOR, URL-safe base64 tokens, AES-256-CBC) and three hash schemes (BLAKE2b, SHA-256, PBKDF2-HMAC-SHA512) behind friendly, well-documented APIs.
                             </p>
                             <div class="pip-install-box">
                                 <code>pip install cryzen</code>
@@ -413,8 +482,8 @@
                             <div class="project-tags">
                                 <span class="tag pypi-tag">PyPI</span>
                                 <span class="tag accent-tag">Cryptography</span>
-                                <span class="tag">Python</span>
-                                <span class="tag">Security</span>
+                                <span class="tag">AES</span>
+                                <span class="tag">Hashing</span>
                             </div>
                         </div>
                     </article>
@@ -459,13 +528,13 @@
                         <div class="project-body">
                             <h3 class="project-title">Personal-group-chat-pro</h3>
                             <p class="project-desc">
-                                An advanced real-time group chat web application featuring dynamic multi-user rooms, instant messaging with WebSockets, and smooth UI feedback.
+                                A mobile-first real-time private chat app built with Flask and Flask-SocketIO. Supports password-protected rooms, image sharing, message reactions, swipe-to-reply, typing indicators, and JSON persistence — tuned for Termux and local networks.
                             </p>
                             <div class="project-tags">
-                                <span class="tag">Flask</span>
-                                <span class="tag">Python</span>
+                                <span class="tag">Flask-SocketIO</span>
                                 <span class="tag">WebSockets</span>
                                 <span class="tag">Real-Time</span>
+                                <span class="tag">Termux</span>
                             </div>
                         </div>
                     </article>
@@ -480,13 +549,13 @@
                         <div class="project-body">
                             <h3 class="project-title">fastAPI_project</h3>
                             <p class="project-desc">
-                                Robust photo upload, validation, and media asset management backend service engineered with FastAPI, featuring asynchronous endpoints and schema validation.
+                                A FastAPI photo API with a secure admin dashboard that uploads and compresses images to a 1–100 KB target. Serves random and specific photos through API-key-protected endpoints, with rate limiting and anti-scraping middleware.
                             </p>
                             <div class="project-tags">
                                 <span class="tag">FastAPI</span>
-                                <span class="tag">Python</span>
-                                <span class="tag">REST API</span>
-                                <span class="tag">Async</span>
+                                <span class="tag">SQLAlchemy</span>
+                                <span class="tag">Pillow</span>
+                                <span class="tag">Docker</span>
                             </div>
                         </div>
                     </article>
@@ -501,13 +570,13 @@
                         <div class="project-body">
                             <h3 class="project-title">ESP32 Telegram Bot</h3>
                             <p class="project-desc">
-                                Embedded IoT firmware bridging the ESP32 microcontroller with the Telegram Bot API for remote wireless telemetry, GPIO control, and sensor notification.
+                                A lightweight, memory-efficient Telegram Bot library for ESP32 built on ArduinoJson 7. Uses filter deserialization and buffer pre-allocation to keep heap usage low, with 64-bit ID support and reliable update-offset tracking.
                             </p>
                             <div class="project-tags">
                                 <span class="tag accent-tag">ESP32</span>
-                                <span class="tag">Arduino / C++</span>
-                                <span class="tag">IoT</span>
-                                <span class="tag">Telegram API</span>
+                                <span class="tag">ArduinoJson</span>
+                                <span class="tag">C++</span>
+                                <span class="tag">Library</span>
                             </div>
                         </div>
                     </article>
@@ -522,13 +591,13 @@
                         <div class="project-body">
                             <h3 class="project-title">build-apk-in-termux</h3>
                             <p class="project-desc">
-                                Streamlined tooling and environment scripts enabling developers to compile, sign, and build Android APK packages natively inside the Termux terminal.
+                                A self-contained Android build system for Linux and Termux that compiles mixed Java and native C/C++ (JNI) projects into aligned, signed APKs with a single <code>make</code> — no Gradle or Android Studio required.
                             </p>
                             <div class="project-tags">
                                 <span class="tag">Termux</span>
-                                <span class="tag">Bash</span>
-                                <span class="tag">Android</span>
-                                <span class="tag">Automation</span>
+                                <span class="tag">Linux</span>
+                                <span class="tag">Java / C++</span>
+                                <span class="tag">Make</span>
                             </div>
                         </div>
                     </article>
@@ -543,12 +612,12 @@
                         <div class="project-body">
                             <h3 class="project-title">Small Video Sharing Platform</h3>
                             <p class="project-desc">
-                                A lightweight video gallery and streaming web application with video upload capabilities, thumbnail generation, and responsive playback controls.
+                                ProtectedTube — a self-hosted Flask photo and video gallery with admin and standard-user tiers. Media is stored in SQLite BLOBs, with HTTP Range streaming for smooth video seeking and automatic VACUUM cleanup after deletion.
                             </p>
                             <div class="project-tags">
-                                <span class="tag">Python</span>
                                 <span class="tag">Flask</span>
-                                <span class="tag">HTML5 Video</span>
+                                <span class="tag">SQLite BLOB</span>
+                                <span class="tag">Streaming</span>
                                 <span class="tag">Media</span>
                             </div>
                         </div>
@@ -564,12 +633,34 @@
                         <div class="project-body">
                             <h3 class="project-title">WoW RPG Game Bot</h3>
                             <p class="project-desc">
-                                An interactive text-based RPG adventure bot built for Telegram groups, featuring character stats, combat turns, and level progression logic.
+                                Battle Nexus — a Python Telegram RPG where players hunt animals, build a personal zoo, battle friends in PvP or PvE, bet coins in mini-games, and climb the leaderboard.
                             </p>
                             <div class="project-tags">
                                 <span class="tag">Python</span>
                                 <span class="tag">Telegram Bot</span>
-                                <span class="tag">Game Dev</span>
+                                <span class="tag">RPG</span>
+                                <span class="tag">Game</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal" data-category="kernel">
+                        <div class="project-card-header">
+                            <div class="project-folder-icon"><i class="fas fa-microchip"></i></div>
+                            <div class="project-meta-links">
+                                <a href="https://github.com/mahadihasan9/earth-kernel-fix-apatch" target="_blank" rel="noopener noreferrer" title="View Source"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Earth Kernel — APatch Build</h3>
+                            <p class="project-desc">
+                                APatch-ready Linux 4.19 kernel build toolkit for the Xiaomi earth (Redmi 12C / POCO C55). Builds the vendor kernel in a throw-away Docker container, verifies KernelPatch compatibility, and repacks stock-format boot images with sideload and fastboot packages.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag accent-tag">Kernel</span>
+                                <span class="tag">C</span>
+                                <span class="tag">Docker</span>
+                                <span class="tag">APatch</span>
                             </div>
                         </div>
                     </article>
