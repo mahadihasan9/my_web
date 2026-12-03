@@ -48,46 +48,61 @@ document.addEventListener('DOMContentLoaded', () => {
     const navbar = document.getElementById('navbar');
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+    const backToTopBtn = document.getElementById('backToTop');
 
-    function handleScroll() {
+    let sectionData = [];
+    let scrollTicking = false;
+
+    function measureSections() {
+        sectionData = Array.from(sections).map(section => ({
+            id: section.getAttribute('id'),
+            top: section.offsetTop,
+            bottom: section.offsetTop + section.offsetHeight
+        }));
+    }
+
+    function updateNavState(scrollY) {
         if (!navbar) return;
-        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
 
-        if (scrollY > 30) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+        navbar.classList.toggle('scrolled', scrollY > 30);
+
+        if (backToTopBtn) {
+            backToTopBtn.classList.toggle('show', scrollY > 350);
         }
 
         const scrollPosition = scrollY + 140;
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-            const sectionId = section.getAttribute('id');
+        const activeSection = sectionData.find(section => (
+            scrollPosition >= section.top && scrollPosition < section.bottom
+        ));
 
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                navLinks.forEach(link => {
-                    if (link.getAttribute('href') === `#${sectionId}`) {
-                        link.classList.add('active');
-                    } else {
-                        link.classList.remove('active');
-                    }
-                });
-            }
-        });
-
-        const backToTopBtn = document.getElementById('backToTop');
-        if (backToTopBtn) {
-            if (scrollY > 350) {
-                backToTopBtn.classList.add('show');
-            } else {
-                backToTopBtn.classList.remove('show');
-            }
+        if (activeSection) {
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${activeSection.id}`);
+            });
         }
     }
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    function handleScroll() {
+        scrollTicking = false;
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+        updateNavState(scrollY);
+    }
+
+    function requestScrollUpdate() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(handleScroll);
+    }
+
+    measureSections();
+    updateNavState(window.pageYOffset || document.documentElement.scrollTop);
+
+    window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+    window.addEventListener('resize', () => {
+        measureSections();
+        requestScrollUpdate();
+    }, { passive: true });
+    window.addEventListener('load', measureSections);
 
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -203,7 +218,6 @@ document.addEventListener('DOMContentLoaded', () => {
         yearEl.textContent = new Date().getFullYear();
     }
 
-    const backToTopBtn = document.getElementById('backToTop');
     if (backToTopBtn) {
         backToTopBtn.addEventListener('click', () => {
             window.scrollTo({
