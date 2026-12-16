@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-16T06:16:52.730Z",
+  "generatedAt": "2026-12-16T17:43:48.060Z",
   "user": {
     "login": "mahadihasan9",
-    "publicRepos": 34,
+    "publicRepos": 35,
     "followers": 3,
     "following": 0,
     "totalStars": 5
@@ -17,6 +17,10 @@
       "count": 3
     },
     {
+      "name": "C++",
+      "count": 2
+    },
+    {
       "name": "C",
       "count": 2
     },
@@ -26,10 +30,6 @@
     },
     {
       "name": "TypeScript",
-      "count": 1
-    },
-    {
-      "name": "Makefile",
       "count": 1
     }
   ]
