@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:14:34.787Z",
+  "generatedAt": "2026-12-17T11:24:12.750Z",
   "user": {
     "login": "mahadihasan9",
     "publicRepos": 35,
@@ -13,16 +13,12 @@
       "count": 6
     },
     {
-      "name": "HTML",
+      "name": "C",
       "count": 3
     },
     {
-      "name": "C",
-      "count": 2
-    },
-    {
-      "name": "C++",
-      "count": 2
+      "name": "HTML",
+      "count": 3
     },
     {
       "name": "Kotlin",
@@ -30,6 +26,10 @@
     },
     {
       "name": "TypeScript",
+      "count": 1
+    },
+    {
+      "name": "Makefile",
       "count": 1
     }
   ]
