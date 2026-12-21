@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-18T07:37:31.076Z",
+  "generatedAt": "2026-12-21T08:16:48.536Z",
   "user": {
     "login": "mahadihasan9",
     "publicRepos": 37,
     "followers": 3,
     "following": 0,
-    "totalStars": 5
+    "totalStars": 6
   },
   "languages": [
     {
@@ -25,11 +25,11 @@
       "count": 2
     },
     {
-      "name": "TypeScript",
+      "name": "C++",
       "count": 1
     },
     {
-      "name": "Makefile",
+      "name": "TypeScript",
       "count": 1
     }
   ]
