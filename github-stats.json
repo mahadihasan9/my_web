@@ -1,20 +1,16 @@
 {
-  "generatedAt": "2026-12-22T21:46:59.493Z",
+  "generatedAt": "2026-12-24T05:40:06.028Z",
   "user": {
     "login": "mahadihasan9",
     "publicRepos": 34,
-    "followers": 3,
+    "followers": 4,
     "following": 0,
-    "totalStars": 7
+    "totalStars": 19
   },
   "languages": [
     {
       "name": "Python",
       "count": 6
-    },
-    {
-      "name": "C",
-      "count": 3
     },
     {
       "name": "HTML",
@@ -25,8 +21,12 @@
       "count": 2
     },
     {
+      "name": "C",
+      "count": 2
+    },
+    {
       "name": "C++",
-      "count": 1
+      "count": 2
     },
     {
       "name": "TypeScript",

@@ -1,258 +1,298 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const typedEl = document.getElementById('typed');
-    if (typedEl) {
-        const roles = [
-            'Backend Developer',
-            'Automation Developer',
-            'Python Developer',
-            'IoT & Automation Engineer',
-            'Penetration Tester',
-            'Cybersecurity Analyst'
-        ];
+(() => {
+    'use strict';
 
-        let roleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typeSpeed = 80;
-        const deleteSpeed = 45;
-        const holdDelay = 1500;
+    const root = document.documentElement;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        function typeLoop() {
-            const currentRole = roles[roleIndex];
+    /* ---------- Theme toggle ---------- */
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const themeToggle = document.getElementById('themeToggle');
 
-            if (!isDeleting) {
-                typedEl.textContent = currentRole.substring(0, charIndex + 1);
-                charIndex++;
+    const applyThemeMeta = () => {
+        if (!themeMeta) return;
+        themeMeta.content = root.getAttribute('data-theme') === 'dark' ? '#050507' : '#fafafa';
+    };
 
-                if (charIndex === currentRole.length) {
-                    isDeleting = true;
-                    setTimeout(typeLoop, holdDelay);
-                    return;
-                }
-            } else {
-                typedEl.textContent = currentRole.substring(0, charIndex - 1);
-                charIndex--;
+    const updateThemeButton = () => {
+        if (!themeToggle) return;
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        themeToggle.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    };
 
-                if (charIndex === 0) {
-                    isDeleting = false;
-                    roleIndex = (roleIndex + 1) % roles.length;
-                }
+    applyThemeMeta();
+    updateThemeButton();
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try {
+                localStorage.setItem('theme', next);
+            } catch (e) {
+                /* storage may be unavailable */
             }
-
-            setTimeout(typeLoop, isDeleting ? deleteSpeed : typeSpeed);
-        }
-
-        typeLoop();
+            applyThemeMeta();
+            updateThemeButton();
+        });
     }
 
-    const navbar = document.getElementById('navbar');
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
-    const backToTopBtn = document.getElementById('backToTop');
+    /* ---------- Mobile navigation ---------- */
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
 
-    let sectionData = [];
+    const closeMenu = () => {
+        if (!navToggle || !navLinks) return;
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Open menu');
+    };
+
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+            navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!navLinks.classList.contains('open')) return;
+            if (navLinks.contains(event.target) || navToggle.contains(event.target)) return;
+            closeMenu();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeMenu();
+        });
+    }
+
+    /* ---------- Scroll: progress bar, active nav, back-to-top ---------- */
+    const progress = document.getElementById('progress');
+    const backToTop = document.getElementById('backToTop');
+    const navAnchors = Array.from(document.querySelectorAll('.nav-link'));
+    let sectionOffsets = [];
     let scrollTicking = false;
 
-    function measureSections() {
-        sectionData = Array.from(sections).map(section => ({
-            id: section.getAttribute('id'),
-            top: section.offsetTop,
-            bottom: section.offsetTop + section.offsetHeight
-        }));
-    }
+    const measureSections = () => {
+        sectionOffsets = navAnchors
+            .map((link) => {
+                const id = link.getAttribute('href');
+                const section = id ? document.querySelector(id) : null;
+                return section ? { link, top: section.offsetTop } : null;
+            })
+            .filter(Boolean);
+    };
 
-    function updateNavState(scrollY) {
-        if (!navbar) return;
+    const getScrollY = () => window.scrollY || document.documentElement.scrollTop || 0;
 
-        navbar.classList.toggle('scrolled', scrollY > 30);
-
-        if (backToTopBtn) {
-            backToTopBtn.classList.toggle('show', scrollY > 350);
-        }
-
-        const scrollPosition = scrollY + 140;
-        const activeSection = sectionData.find(section => (
-            scrollPosition >= section.top && scrollPosition < section.bottom
-        ));
-
-        if (activeSection) {
-            navLinks.forEach(link => {
-                link.classList.toggle('active', link.getAttribute('href') === `#${activeSection.id}`);
-            });
-        }
-    }
-
-    function handleScroll() {
+    const updateOnScroll = () => {
         scrollTicking = false;
-        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-        updateNavState(scrollY);
-    }
+        const scrollY = getScrollY();
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-    function requestScrollUpdate() {
+        if (progress) {
+            const ratio = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+            progress.style.transform = `scaleX(${ratio})`;
+        }
+
+        if (backToTop) {
+            backToTop.classList.toggle('show', scrollY > 480);
+        }
+
+        let activeLink = null;
+        const marker = scrollY + 150;
+        for (const item of sectionOffsets) {
+            if (item.top <= marker) activeLink = item.link;
+        }
+
+        navAnchors.forEach((link) => {
+            link.classList.toggle('active', link === activeLink);
+        });
+    };
+
+    const requestScrollUpdate = () => {
         if (scrollTicking) return;
         scrollTicking = true;
-        window.requestAnimationFrame(handleScroll);
-    }
+        window.requestAnimationFrame(updateOnScroll);
+    };
 
     measureSections();
-    updateNavState(window.pageYOffset || document.documentElement.scrollTop);
+    updateOnScroll();
 
     window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+    window.addEventListener('load', () => {
+        measureSections();
+        requestScrollUpdate();
+    });
     window.addEventListener('resize', () => {
         measureSections();
         requestScrollUpdate();
+        if (window.innerWidth > 900) closeMenu();
     }, { passive: true });
-    window.addEventListener('load', measureSections);
 
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-
-    if (hamburger && mobileMenu) {
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('open');
-            mobileMenu.classList.toggle('open');
-        });
-
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('open');
-                mobileMenu.classList.remove('open');
-            });
+    if (backToTop) {
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         });
     }
 
+    /* ---------- Reveal on scroll ---------- */
     const revealElements = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
+
+    if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+        revealElements.forEach((el) => el.classList.add('visible'));
+    } else {
         const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
             });
         }, {
-            threshold: 0.1,
-            rootMargin: '0px 0px -30px 0px'
+            threshold: 0.08,
+            rootMargin: '0px 0px -40px 0px'
         });
 
-        revealElements.forEach(el => revealObserver.observe(el));
-    } else {
-        revealElements.forEach(el => el.classList.add('visible'));
+        revealElements.forEach((el) => revealObserver.observe(el));
     }
 
-    const skillBars = document.querySelectorAll('.skill-progress-bar span');
-    if ('IntersectionObserver' in window && skillBars.length > 0) {
-        const skillsObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const bar = entry.target;
-                    const pct = bar.getAttribute('data-pct');
-                    if (pct) {
-                        bar.style.width = pct + '%';
-                    }
-                    observer.unobserve(bar);
-                }
-            });
-        }, { threshold: 0.2 });
-
-        skillBars.forEach(bar => skillsObserver.observe(bar));
-    } else {
-        skillBars.forEach(bar => {
-            const pct = bar.getAttribute('data-pct');
-            if (pct) bar.style.width = pct + '%';
-        });
-    }
-
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
+    /* ---------- Project filters ---------- */
+    const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+    const projectCards = Array.from(document.querySelectorAll('.project-card'));
 
     if (filterButtons.length && projectCards.length) {
-        filterButtons.forEach(btn => {
+        const getCategories = (card) => (card.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
+
+        filterButtons.forEach((btn) => {
+            const filter = btn.getAttribute('data-filter');
+            const countEl = btn.querySelector('.filter-count');
+            if (!countEl) return;
+
+            const count = filter === 'all'
+                ? projectCards.length
+                : projectCards.filter((card) => getCategories(card).includes(filter)).length;
+
+            countEl.textContent = String(count);
+        });
+
+        filterButtons.forEach((btn) => {
             btn.addEventListener('click', () => {
-                filterButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter') || 'all';
 
-                const filterValue = btn.getAttribute('data-filter');
+                filterButtons.forEach((other) => {
+                    const active = other === btn;
+                    other.classList.toggle('active', active);
+                    other.setAttribute('aria-pressed', String(active));
+                });
 
-                projectCards.forEach(card => {
-                    const category = card.getAttribute('data-category');
-                    if (filterValue === 'all' || category === filterValue || category.includes(filterValue)) {
-                        card.style.display = 'flex';
-                        setTimeout(() => {
-                            card.style.opacity = '1';
-                            card.style.transform = 'translateY(0)';
-                        }, 50);
+                projectCards.forEach((card) => {
+                    const show = filter === 'all' || getCategories(card).includes(filter);
+                    card.hidden = !show;
+
+                    if (show) {
+                        card.classList.add('visible');
+                        if (!prefersReducedMotion) {
+                            card.classList.remove('is-filtering');
+                            void card.offsetWidth;
+                            card.classList.add('is-filtering');
+                        }
                     } else {
-                        card.style.opacity = '0';
-                        card.style.transform = 'translateY(15px)';
-                        setTimeout(() => {
-                            card.style.display = 'none';
-                        }, 250);
+                        card.classList.remove('is-filtering');
                     }
                 });
             });
         });
     }
 
-    const pipCopyButtons = document.querySelectorAll('.pip-copy-btn');
-    pipCopyButtons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const cmd = btn.getAttribute('data-copy');
-            if (cmd && navigator.clipboard) {
-                navigator.clipboard.writeText(cmd).then(() => {
-                    const icon = btn.querySelector('i');
-                    if (icon) {
-                        icon.className = 'fas fa-check';
-                        setTimeout(() => {
-                            icon.className = 'far fa-copy';
-                        }, 2000);
-                    }
-                }).catch(() => {});
+    /* ---------- Copy install commands ---------- */
+    const copyText = async (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return;
+        }
+
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (!ok) throw new Error('Copy failed');
+    };
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const command = btn.getAttribute('data-copy');
+            if (!command) return;
+
+            try {
+                await copyText(command);
+                const iconUse = btn.querySelector('use');
+                const originalHref = iconUse ? iconUse.getAttribute('href') : '';
+                btn.classList.add('copied');
+                btn.setAttribute('aria-label', 'Copied!');
+                if (iconUse) iconUse.setAttribute('href', '#icon-check');
+
+                window.setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.setAttribute('aria-label', `Copy ${command}`);
+                    if (iconUse && originalHref) iconUse.setAttribute('href', originalHref);
+                }, 1800);
+            } catch (e) {
+                btn.setAttribute('aria-label', 'Copy failed — select the command manually');
             }
         });
     });
 
-    const yearEl = document.getElementById('year');
-    if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-    }
-
-    if (backToTopBtn) {
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-    }
-
+    /* ---------- Contact form (opens the visitor's email app) ---------- */
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
 
     if (contactForm && formStatus) {
-        contactForm.addEventListener('submit', () => {
-            formStatus.textContent = 'Opening your email client... Thank you for reaching out!';
-            formStatus.className = 'form-status success';
+        contactForm.addEventListener('submit', (event) => {
+            event.preventDefault();
 
-            setTimeout(() => {
-                formStatus.style.display = 'none';
-                formStatus.className = 'form-status';
-            }, 5000);
+            if (!contactForm.reportValidity()) return;
+
+            const data = new FormData(contactForm);
+            const name = String(data.get('name') || '').trim();
+            const email = String(data.get('email') || '').trim();
+            const subject = String(data.get('subject') || '').trim();
+            const message = String(data.get('message') || '').trim();
+
+            const mailto = `mailto:islammdmahadi942@gmail.com?subject=${encodeURIComponent(`${subject} — ${name}`)}&body=${encodeURIComponent(`${message}\n\n— ${name}\n${email}`)}`;
+
+            formStatus.textContent = 'Opening your email app… If nothing happens, email islammdmahadi942@gmail.com directly.';
+            formStatus.className = 'form-status ok';
+            window.location.href = mailto;
         });
     }
 
+    /* ---------- Footer year ---------- */
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+    }
+
+    /* ---------- GitHub stats ---------- */
     const githubStats = document.getElementById('githubStats');
 
     if (githubStats) {
         const GH_USER = 'mahadihasan9';
-        const CACHE_KEY = 'gh-stats-cache-v1';
+        const CACHE_KEY = 'gh-stats-cache-v2';
         const numberFormat = new Intl.NumberFormat('en-US');
 
-        const setStatText = (id, value) => {
+        const setStat = (id, value) => {
             const el = document.getElementById(id);
             if (!el) return;
-            el.textContent = typeof value === 'number' ? numberFormat.format(value) : value;
+            el.textContent = typeof value === 'number' ? numberFormat.format(value) : String(value);
         };
 
         const setUpdated = (iso) => {
@@ -281,13 +321,18 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!Array.isArray(languages)) return [];
 
             return languages
-                .map(item => {
+                .map((item) => {
                     if (Array.isArray(item)) {
-                        return { name: item[0], count: Number(item[1]) || 0 };
+                        return { name: String(item[0] || ''), count: Number(item[1]) || 0 };
                     }
-                    return { name: item && item.name, count: Number(item && item.count) || 0 };
+                    return {
+                        name: String((item && item.name) || ''),
+                        count: Number((item && item.count) || 0)
+                    };
                 })
-                .filter(item => item.name && item.count > 0);
+                .filter((item) => item.name && item.count > 0)
+                .sort((a, b) => b.count - a.count)
+                .slice(0, 6);
         };
 
         const renderLanguages = (languages) => {
@@ -295,21 +340,45 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!container) return;
 
             const list = normalizeLanguages(languages);
+            container.replaceChildren();
 
             if (!list.length) {
-                container.innerHTML = '<div class="gh-loading">No language data available.</div>';
+                const empty = document.createElement('div');
+                empty.className = 'gh-loading';
+                empty.textContent = 'No language data available.';
+                container.appendChild(empty);
                 return;
             }
 
             const total = list.reduce((sum, item) => sum + item.count, 0) || 1;
 
-            container.innerHTML = list.map(item => {
+            list.forEach((item) => {
                 const pct = Math.round((item.count / total) * 100);
-                return `<div class="gh-lang-row">
-                    <div class="gh-lang-meta"><span>${item.name}</span><span>${pct}%</span></div>
-                    <div class="gh-lang-bar"><span style="width:${pct}%"></span></div>
-                </div>`;
-            }).join('');
+
+                const row = document.createElement('div');
+                row.className = 'gh-lang-row';
+
+                const meta = document.createElement('div');
+                meta.className = 'gh-lang-meta';
+
+                const name = document.createElement('span');
+                name.textContent = item.name;
+
+                const percent = document.createElement('span');
+                percent.textContent = `${pct}%`;
+
+                meta.append(name, percent);
+
+                const bar = document.createElement('div');
+                bar.className = 'gh-lang-bar';
+
+                const fill = document.createElement('span');
+                fill.style.width = `${pct}%`;
+                bar.appendChild(fill);
+
+                row.append(meta, bar);
+                container.appendChild(row);
+            });
         };
 
         const renderStats = (data) => {
@@ -317,10 +386,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const user = data.user || data;
 
-            setStatText('ghRepos', user.publicRepos ?? user.public_repos ?? 0);
-            setStatText('ghFollowers', user.followers ?? 0);
-            setStatText('ghFollowing', user.following ?? 0);
-            setStatText('ghStars', user.totalStars ?? user.stars ?? 0);
+            setStat('ghRepos', user.publicRepos ?? user.public_repos ?? 0);
+            setStat('ghFollowers', user.followers ?? 0);
+            setStat('ghFollowing', user.following ?? 0);
+            setStat('ghStars', user.totalStars ?? user.stars ?? 0);
 
             renderLanguages(data.languages || []);
             setUpdated(data.generatedAt || data.cachedAt);
@@ -333,7 +402,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     cachedAt: new Date().toISOString()
                 }));
             } catch (e) {
-                /* localStorage may be unavailable */
+                /* storage may be unavailable */
             }
         };
 
@@ -346,14 +415,31 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
+        const fetchWithTimeout = (url, options = {}, ms = 8000) => {
+            const controller = new AbortController();
+            const timer = window.setTimeout(() => controller.abort(), ms);
+            return fetch(url, { ...options, signal: controller.signal })
+                .finally(() => window.clearTimeout(timer));
+        };
+
+        const languageCounts = (repos) => {
+            const counts = {};
+            repos.forEach((repo) => {
+                if (repo && repo.language && !repo.fork) {
+                    counts[repo.language] = (counts[repo.language] || 0) + 1;
+                }
+            });
+            return Object.entries(counts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 6)
+                .map(([name, count]) => ({ name, count }));
+        };
+
         const fromGitHubApi = async () => {
+            const headers = { Accept: 'application/vnd.github+json' };
             const [userRes, reposRes] = await Promise.all([
-                fetch(`https://api.github.com/users/${GH_USER}`, {
-                    headers: { Accept: 'application/vnd.github+json' }
-                }),
-                fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=updated`, {
-                    headers: { Accept: 'application/vnd.github+json' }
-                })
+                fetchWithTimeout(`https://api.github.com/users/${GH_USER}`, { headers }),
+                fetchWithTimeout(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=updated`, { headers })
             ]);
 
             if (!userRes.ok || !reposRes.ok) {
@@ -367,13 +453,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 throw new Error('Unexpected GitHub response');
             }
 
-            const counts = {};
-            repos.forEach(repo => {
-                if (repo.language && !repo.fork) {
-                    counts[repo.language] = (counts[repo.language] || 0) + 1;
-                }
-            });
-
             return {
                 generatedAt: new Date().toISOString(),
                 user: {
@@ -382,20 +461,20 @@ document.addEventListener('DOMContentLoaded', () => {
                     following: user.following ?? 0,
                     totalStars: repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0)
                 },
-                languages: Object.entries(counts)
-                    .sort((a, b) => b[1] - a[1])
-                    .slice(0, 6)
-                    .map(([name, count]) => ({ name, count }))
+                languages: languageCounts(repos)
             };
         };
 
-        const fromFallbackApis = async () => {
-            const [reposRes, followersRes, starsRes] = await Promise.all([
-                fetch(`https://ungh.cc/users/${GH_USER}/repos`),
-                fetch(`https://img.shields.io/github/followers/${GH_USER}.json`),
-                fetch(`https://img.shields.io/github/stars/${GH_USER}.json`)
-            ]);
+        const readBadgeValue = async (url) => {
+            const res = await fetchWithTimeout(url);
+            if (!res.ok) return null;
+            const payload = await res.json();
+            const value = Number(payload.value);
+            return Number.isNaN(value) ? null : value;
+        };
 
+        const fromFallbackApis = async () => {
+            const reposRes = await fetchWithTimeout(`https://ungh.cc/users/${GH_USER}/repos`);
             if (!reposRes.ok) {
                 throw new Error('Fallback repository API unavailable');
             }
@@ -403,19 +482,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const reposData = await reposRes.json();
             const repos = Array.isArray(reposData.repos) ? reposData.repos : [];
 
-            let followers = null;
-            if (followersRes.ok) {
-                const payload = await followersRes.json();
-                const parsed = Number(payload.value);
-                if (!Number.isNaN(parsed)) followers = parsed;
-            }
-
-            let totalStars = null;
-            if (starsRes.ok) {
-                const payload = await starsRes.json();
-                const parsed = Number(payload.value);
-                if (!Number.isNaN(parsed)) totalStars = parsed;
-            }
+            const [followers, totalStars] = await Promise.all([
+                readBadgeValue(`https://img.shields.io/github/followers/${GH_USER}.json`),
+                readBadgeValue(`https://img.shields.io/github/stars/${GH_USER}.json`)
+            ]);
 
             const cached = readCachedStats();
 
@@ -431,10 +501,18 @@ document.addEventListener('DOMContentLoaded', () => {
             };
         };
 
+        const showUnavailable = () => {
+            setStat('ghRepos', '—');
+            setStat('ghFollowers', '—');
+            setStat('ghFollowing', '—');
+            setStat('ghStars', '—');
+            renderLanguages([]);
+        };
+
         const loadStats = async () => {
             // 1) Same-origin snapshot kept fresh by the scheduled GitHub Action.
             try {
-                const res = await fetch(`github-stats.json?ts=${Date.now()}`, { cache: 'no-store' });
+                const res = await fetchWithTimeout(`github-stats.json?ts=${Date.now()}`, { cache: 'no-store' });
                 if (res.ok) {
                     const data = await res.json();
                     if (data && data.user) {
@@ -447,7 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 /* try live sources next */
             }
 
-            // 2) Live GitHub API (best data, but rate-limited per IP).
+            // 2) Live GitHub API (rate-limited per IP).
             try {
                 const data = await fromGitHubApi();
                 renderStats(data);
@@ -457,7 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 /* try no-auth fallbacks next */
             }
 
-            // 3) No-auth fallbacks so the section is never empty.
+            // 3) No-auth fallbacks.
             try {
                 const data = await fromFallbackApis();
                 renderStats(data);
@@ -474,13 +552,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            setStatText('ghRepos', '—');
-            setStatText('ghFollowers', '—');
-            setStatText('ghFollowing', '—');
-            setStatText('ghStars', '—');
-            renderLanguages([]);
+            showUnavailable();
         };
 
         loadStats();
     }
-});
+})();

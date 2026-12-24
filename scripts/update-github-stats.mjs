@@ -1,24 +1,56 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
-const USER = 'mahadihasan9';
+const USER = process.env.GH_USER || 'mahadihasan9';
 const API = 'https://api.github.com';
-const OUTPUT = 'github-stats.json';
+const OUTPUT = new URL('../github-stats.json', import.meta.url);
+const DRY_RUN = process.argv.includes('--dry-run');
 
-const headers = {
+const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+const userAgent = `${USER}-portfolio-stats`;
+const publicHeaders = { 'User-Agent': userAgent };
+const githubHeaders = {
     Accept: 'application/vnd.github+json',
-    'User-Agent': 'portfolio-stats-updater'
+    'User-Agent': userAgent,
+    'X-GitHub-Api-Version': '2022-11-28'
 };
 
-if (process.env.GH_TOKEN) {
-    headers.Authorization = `Bearer ${process.env.GH_TOKEN}`;
+if (token) {
+    githubHeaders.Authorization = `Bearer ${token}`;
 }
 
-async function request(url) {
-    const res = await fetch(url, { headers });
-    if (!res.ok) {
-        throw new Error(`${res.status} ${res.statusText} for ${url}`);
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function request(url, { headers = githubHeaders, retries = 2, timeout = 15000 } = {}) {
+    let lastError;
+
+    for (let attempt = 0; attempt <= retries; attempt++) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeout);
+
+        try {
+            const res = await fetch(url, { headers, signal: controller.signal });
+
+            if (!res.ok) {
+                const error = new Error(`${res.status} ${res.statusText} for ${url}`);
+                error.status = res.status;
+                throw error;
+            }
+
+            return await res.json();
+        } catch (error) {
+            lastError = error;
+            const retryable = !error.status || error.status >= 500 || error.status === 429;
+            if (attempt < retries && retryable) {
+                await sleep(600 * (attempt + 1));
+                continue;
+            }
+            break;
+        } finally {
+            clearTimeout(timer);
+        }
     }
-    return res.json();
+
+    throw lastError;
 }
 
 async function readExisting() {
@@ -31,8 +63,9 @@ async function readExisting() {
 
 function topLanguages(repos) {
     const counts = {};
+
     for (const repo of repos) {
-        if (repo.language && !repo.fork) {
+        if (repo && repo.language && !repo.fork) {
             counts[repo.language] = (counts[repo.language] || 0) + 1;
         }
     }
@@ -43,20 +76,33 @@ function topLanguages(repos) {
         .map(([name, count]) => ({ name, count }));
 }
 
+async function fetchRepos() {
+    const repos = [];
+
+    for (let page = 1; page <= 5; page++) {
+        const batch = await request(`${API}/users/${USER}/repos?per_page=100&page=${page}&sort=updated`);
+
+        if (!Array.isArray(batch)) {
+            throw new Error('Unexpected GitHub response: repos is not an array');
+        }
+
+        repos.push(...batch);
+        if (batch.length < 100) break;
+    }
+
+    return repos;
+}
+
 async function fromGitHubApi() {
     const [user, repos] = await Promise.all([
         request(`${API}/users/${USER}`),
-        request(`${API}/users/${USER}/repos?per_page=100&sort=updated`)
+        fetchRepos()
     ]);
-
-    if (!Array.isArray(repos)) {
-        throw new Error('Unexpected GitHub response: repos is not an array');
-    }
 
     return {
         user: {
-            login: user.login,
-            publicRepos: user.public_repos ?? 0,
+            login: user.login || USER,
+            publicRepos: user.public_repos ?? repos.length,
             followers: user.followers ?? 0,
             following: user.following ?? 0,
             totalStars: repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0)
@@ -66,23 +112,20 @@ async function fromGitHubApi() {
 }
 
 async function badgeValue(url) {
-    const res = await fetch(url, { headers: { 'User-Agent': headers['User-Agent'] } });
-    if (!res.ok) return null;
-    const payload = await res.json();
-    const value = Number(payload.value);
-    return Number.isNaN(value) ? null : value;
+    try {
+        const payload = await request(url, { headers: publicHeaders, retries: 1, timeout: 10000 });
+        const value = Number(payload && payload.value);
+        return Number.isNaN(value) ? null : value;
+    } catch (e) {
+        return null;
+    }
 }
 
 async function fromFallbackApis(existing) {
-    const reposRes = await fetch(`https://ungh.cc/users/${USER}/repos`, {
-        headers: { 'User-Agent': headers['User-Agent'] }
+    const reposData = await request(`https://ungh.cc/users/${USER}/repos`, {
+        headers: publicHeaders,
+        timeout: 12000
     });
-
-    if (!reposRes.ok) {
-        throw new Error(`Fallback repository API failed: ${reposRes.status}`);
-    }
-
-    const reposData = await reposRes.json();
     const repos = Array.isArray(reposData.repos) ? reposData.repos : [];
 
     const [followers, totalStars] = await Promise.all([
@@ -103,27 +146,49 @@ async function fromFallbackApis(existing) {
     };
 }
 
-const existing = await readExisting();
+async function main() {
+    const existing = await readExisting();
 
-let stats;
-try {
-    stats = await fromGitHubApi();
-} catch (error) {
-    console.warn(`GitHub API failed (${error.message}); using fallback sources.`);
-    stats = await fromFallbackApis(existing);
-}
+    let stats;
+    try {
+        stats = await fromGitHubApi();
+    } catch (error) {
+        console.warn(`GitHub API failed (${error.message}); using fallback sources.`);
+        try {
+            stats = await fromFallbackApis(existing);
+        } catch (fallbackError) {
+            if (existing && existing.user) {
+                console.warn(`Fallback sources failed (${fallbackError.message}); keeping existing stats.`);
+                return;
+            }
+            throw fallbackError;
+        }
+    }
 
-const unchanged = existing
-    && JSON.stringify(existing.user) === JSON.stringify(stats.user)
-    && JSON.stringify(existing.languages) === JSON.stringify(stats.languages);
+    const unchanged = existing
+        && JSON.stringify(existing.user) === JSON.stringify(stats.user)
+        && JSON.stringify(existing.languages) === JSON.stringify(stats.languages);
 
-if (unchanged) {
-    console.log('GitHub stats are unchanged; nothing to write.');
-} else {
+    if (unchanged) {
+        console.log('GitHub stats are unchanged; nothing to write.');
+        return;
+    }
+
     const output = {
         generatedAt: new Date().toISOString(),
         ...stats
     };
+
+    if (DRY_RUN) {
+        console.log('[dry-run] Would write GitHub stats:', output);
+        return;
+    }
+
     await writeFile(OUTPUT, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
     console.log(`Updated GitHub stats for ${USER}:`, output.user);
 }
+
+main().catch((error) => {
+    console.error('Failed to update GitHub stats:', error);
+    process.exitCode = 1;
+});

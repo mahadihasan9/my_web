@@ -3,836 +3,1163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Mahdi Bin Iqbal</title>
-    
-    <meta name="description" content="Portfolio of Mahdi Bin Iqbal">
-    <meta name="keywords" content="Cybersecurity, Python Developer, web backend,Docker,Arduino">
+    <title>Mahdi Bin Iqbal — Backend Developer, Automation &amp; Cybersecurity</title>
+
+    <meta name="description" content="Portfolio of Mahdi Bin Iqbal — Python backend developer, automation builder, and cybersecurity &amp; penetration testing enthusiast.">
+    <meta name="keywords" content="Cybersecurity, Python Developer, Web Backend, FastAPI, Flask, Docker, Android, Kernel, Arduino, ESP32">
     <meta name="author" content="Mahdi Bin Iqbal">
-    <meta name="theme-color" content="#0a0e17">
+    <meta name="theme-color" content="#050507">
+    <meta name="color-scheme" content="light dark">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mahadihasan9.github.io/my_web/">
-    <meta property="og:title" content="Mahdi Bin Iqbal — Portfolio | Backend Developer, Automation & Cybersecurity">
-    <meta property="og:description" content="Portfolio of Mahdi Bin Iqbal — Python backend developer, automation builder, and cybersecurity & penetration testing enthusiast.">
+    <meta property="og:title" content="Mahdi Bin Iqbal — Portfolio | Backend Developer, Automation &amp; Cybersecurity">
+    <meta property="og:description" content="Portfolio of Mahdi Bin Iqbal — Python backend developer, automation builder, and cybersecurity &amp; penetration testing enthusiast.">
     <meta property="og:image" content="https://mahadihasan9.github.io/my_web/about.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Mahdi Bin Iqbal — Portfolio">
-    <meta name="twitter:description" content="Python backend developer, automation builder, and cybersecurity & penetration testing enthusiast.">
+    <meta name="twitter:description" content="Python backend developer, automation builder, and cybersecurity &amp; penetration testing enthusiast.">
     <meta name="twitter:image" content="https://mahadihasan9.github.io/my_web/about.jpg">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="new.jpg" fetchpriority="high">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <script>
+        (function () {
+            document.documentElement.classList.add('js');
+            try {
+                var saved = localStorage.getItem('theme');
+                var theme = saved === 'light' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
 </head>
 <body>
 
-    <div class="aurora-bg" aria-hidden="true">
-        <span class="aurora-blob blob-1"></span>
-        <span class="aurora-blob blob-2"></span>
-        <span class="aurora-blob blob-3"></span>
-        <span class="aurora-grid"></span>
-    </div>
+    <!-- Icon sprite (inline SVG keeps the page fast and dependency-free) -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+        <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+        <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+        <symbol id="icon-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+        <symbol id="icon-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+        <symbol id="icon-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+        <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+        <symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+        <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="icon-smartphone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+        <symbol id="icon-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+        <symbol id="icon-server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></symbol>
+        <symbol id="icon-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+        <symbol id="icon-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+        <symbol id="icon-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol>
+        <symbol id="icon-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></symbol>
+        <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+        <symbol id="icon-git-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+        <symbol id="icon-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
+        <symbol id="icon-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+        <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="icon-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+        <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
+        <symbol id="icon-snowflake" viewBox="0 0 24 24"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93"/></symbol>
+    </svg>
 
-    <header>
-        <nav class="navbar" id="navbar">
-            <div class="container nav-inner">
-                <a href="#home" class="logo">
-                    <span class="logo-code">&lt;/&gt;</span> Mahdi<span>.</span>
-                </a>
-                <div class="nav-links">
-                    <a href="#home" class="active">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#stats">Stats</a>
-                    <a href="#contact" class="nav-cta">Contact</a>
-                </div>
-                <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav" id="header">
+        <div class="container nav-inner">
+            <a class="brand" href="#home" aria-label="Mahdi Bin Iqbal — home">Mahdi<span>.</span></a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+                <a class="nav-link" href="#about">About</a>
+                <a class="nav-link" href="#recognition">Recognition</a>
+                <a class="nav-link" href="#services">Services</a>
+                <a class="nav-link" href="#projects">Projects</a>
+                <a class="nav-link" href="#skills">Skills</a>
+                <a class="nav-link" href="#education">Education</a>
+                <a class="nav-link" href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme" title="Switch light / dark theme">
+                    <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+                    <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+                </button>
+                <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
+                    <svg class="icon icon-menu" aria-hidden="true"><use href="#icon-menu"></use></svg>
+                    <svg class="icon icon-close" aria-hidden="true"><use href="#icon-x"></use></svg>
                 </button>
             </div>
-        </nav>
-        <div class="mobile-menu" id="mobileMenu">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#stats">Stats</a>
-            <a href="#contact">Contact</a>
         </div>
+        <div class="progress" id="progress" aria-hidden="true"></div>
     </header>
 
-    <main>
+    <main id="main">
+
+        <!-- Hero -->
         <section class="hero" id="home">
-            <div class="container hero-grid">
-                <div class="hero-text reveal">
-                    <div class="hero-terminal-tag">
-                        <span class="status-dot"></span>
-                        <span>Online</span>
+            <div class="hero-bg" aria-hidden="true">
+                <span class="hero-glow hero-glow-a"></span>
+                <span class="hero-glow hero-glow-b"></span>
+                <svg class="hero-waves" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" focusable="false">
+                    <defs>
+                        <linearGradient id="waveGradA" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+                            <stop offset="25%" stop-color="#22d3ee" stop-opacity=".75"/>
+                            <stop offset="60%" stop-color="#8b5cf6" stop-opacity=".95"/>
+                            <stop offset="88%" stop-color="#e879f9" stop-opacity=".8"/>
+                            <stop offset="100%" stop-color="#e879f9" stop-opacity="0"/>
+                        </linearGradient>
+                        <linearGradient id="waveGradB" x1="1" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0"/>
+                            <stop offset="35%" stop-color="#a855f7" stop-opacity=".5"/>
+                            <stop offset="70%" stop-color="#22d3ee" stop-opacity=".5"/>
+                            <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+                        </linearGradient>
+                        <path id="wavePathA" d="M-120 660 C 150 740 300 430 570 470 C 820 508 900 290 1130 210 C 1300 150 1420 160 1580 70"/>
+                        <path id="wavePathB" d="M-100 200 C 160 90 320 220 520 380 C 700 525 880 650 1110 600 C 1280 563 1380 430 1540 400"/>
+                    </defs>
+                    <g class="wave-bundle wave-bundle-a" fill="none" stroke="url(#waveGradA)" stroke-width="1.5">
+                        <use href="#wavePathA" transform="translate(0 -56)" opacity=".18"/>
+                        <use href="#wavePathA" transform="translate(0 -42)" opacity=".28"/>
+                        <use href="#wavePathA" transform="translate(0 -28)" opacity=".42"/>
+                        <use href="#wavePathA" transform="translate(0 -14)" opacity=".6"/>
+                        <use href="#wavePathA" opacity=".8"/>
+                        <use href="#wavePathA" transform="translate(0 14)" opacity=".6"/>
+                        <use href="#wavePathA" transform="translate(0 28)" opacity=".42"/>
+                        <use href="#wavePathA" transform="translate(0 42)" opacity=".28"/>
+                        <use href="#wavePathA" transform="translate(0 56)" opacity=".18"/>
+                    </g>
+                    <g class="wave-bundle wave-bundle-b" fill="none" stroke="url(#waveGradB)" stroke-width="1.3">
+                        <use href="#wavePathB" transform="translate(0 -24)" opacity=".12"/>
+                        <use href="#wavePathB" transform="translate(0 -12)" opacity=".22"/>
+                        <use href="#wavePathB" opacity=".32"/>
+                        <use href="#wavePathB" transform="translate(0 12)" opacity=".22"/>
+                        <use href="#wavePathB" transform="translate(0 24)" opacity=".12"/>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="container hero-inner">
+                <div class="hero-profile reveal visible">
+                    <div class="hero-avatar">
+                        <div class="hero-avatar-crop">
+                            <img src="new.jpg" alt="Mahdi Bin Iqbal" width="650" height="865" fetchpriority="high" decoding="async">
+                        </div>
                     </div>
-                    <h1 class="hero-name">Hi, I'm <span class="accent-name">Mahdi Bin Iqbal</span> 👋</h1>
-                    <div class="hero-role">
-                        I am a <span class="typed" id="typed"></span><span class="cursor"></span>
-                    </div>
-                    <p class="hero-bio">
-                        A developer focused on <strong>Python, backend architectures, automation, and cybersecurity & penetration testing</strong>. I build secure applications, design Linux boot themes, tinker with kernels, and explore systems like Docker and ESP32 through hands-on work.
-                    </p>
-                    <div class="hero-actions">
-                        <a href="#projects" class="btn btn-primary"><i class="fas fa-folder-open"></i> View Projects</a>
-                        <a href="#contact" class="btn btn-ghost"><i class="fas fa-paper-plane"></i> Get In Touch</a>
-                        <a href="https://github.com/mahadihasan9" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fab fa-github"></i> GitHub</a>
-                    </div>
-                    <div class="hero-socials">
-                        <a href="https://github.com/mahadihasan9" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub: mahadihasan9"><i class="fab fa-github"></i></a>
-                        <a href="mailto:islammdmahadi942@gmail.com" class="social-link" title="Email: islammdmahadi942@gmail.com"><i class="fas fa-envelope"></i></a>
-                        <a href="https://t.me/mahadihasan099" target="_blank" rel="noopener noreferrer" class="social-link" title="Telegram: @mahadihasan099"><i class="fab fa-telegram"></i></a>
-                        <a href="https://wa.me/+8801701902728" target="_blank" rel="noopener noreferrer" class="social-link" title="WhatsApp: +8801701902728"><i class="fab fa-whatsapp"></i></a>
-                        <a href="https://www.facebook.com/mahdibiniqbal999" target="_blank" rel="noopener noreferrer" class="social-link" title="Facebook: Mahdi Bin Iqbal"><i class="fab fa-facebook-f"></i></a>
-                    </div>
-                </div>
-                <div class="hero-image-wrap reveal">
-                    <div class="hero-image-ring"></div>
-                    <div class="hero-image">
-                        <img src="new.jpg" alt="Mahdi Bin Iqbal profile portrait" width="650" height="865" decoding="async" fetchpriority="high">
-                    </div>
-                    <div class="hero-badge">
-                        <i class="fab fa-python"></i> Python Developer
+
+                    <div class="hero-copy">
+                        <div class="hero-topline">
+                            <div class="hero-socials" aria-label="Social links">
+                                <a class="social-link" href="https://github.com/mahadihasan9" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                                </a>
+                                <a class="social-link" href="mailto:islammdmahadi942@gmail.com" aria-label="Email" title="Email">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                                </a>
+                                <a class="social-link" href="https://t.me/mahadihasan099" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-send"></use></svg>
+                                </a>
+                                <a class="social-link" href="https://wa.me/+8801701902728" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg>
+                                </a>
+                                <a class="social-link" href="https://www.facebook.com/mahdibiniqbal999" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg>
+                                </a>
+                            </div>
+                            <span class="status-pill"><span class="status-dot" aria-hidden="true"></span> Available for work</span>
+                        </div>
+                        <p class="eyebrow">Hello, I'm</p>
+                        <h1 class="hero-name">Mahdi Bin Iqbal<span>.</span></h1>
+                        <p class="hero-role">Backend Developer <b>·</b> Automation Builder <b>·</b> Cybersecurity Enthusiast</p>
+                        <p class="hero-lead">
+                            I build secure applications, automation tools, and system-level software — from Python
+                            backends and Android apps to Linux kernels and embedded devices.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#projects" class="btn btn-primary">
+                                View projects
+                                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                            </a>
+                            <a href="#contact" class="btn btn-outline">Get in touch</a>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <div class="tech-marquee" aria-hidden="true">
-            <div class="tech-marquee-track">
-                <span><i class="fab fa-python"></i> Python</span>
-                <span><i class="fas fa-bolt"></i> FastAPI</span>
-                <span><i class="fas fa-pepper-hot"></i> Flask</span>
-                <span><i class="fab fa-docker"></i> Docker</span>
-                <span><i class="fab fa-linux"></i> Linux</span>
-                <span><i class="fab fa-android"></i> Kotlin</span>
-                <span><i class="fas fa-microchip"></i> ESP32</span>
-                <span><i class="fas fa-shield-halved"></i> Pentesting</span>
-                <span><i class="fab fa-python"></i> Python</span>
-                <span><i class="fas fa-bolt"></i> FastAPI</span>
-                <span><i class="fas fa-pepper-hot"></i> Flask</span>
-                <span><i class="fab fa-docker"></i> Docker</span>
-                <span><i class="fab fa-linux"></i> Linux</span>
-                <span><i class="fab fa-android"></i> Kotlin</span>
-                <span><i class="fas fa-microchip"></i> ESP32</span>
-                <span><i class="fas fa-shield-halved"></i> Pentesting</span>
-            </div>
-        </div>
-
-        <section class="section section-alt" id="about">
+        <!-- About -->
+        <section class="section" id="about">
             <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag">01. ABOUT ME</span>
-                    <h2 class="section-title">Know Who <span>I Am</span></h2>
-                    <div class="title-underline"></div>
+                <div class="section-head reveal">
+                    <span class="section-kicker">01 — About me</span>
+                    <h2 class="section-title">Know who <span>I am</span></h2>
                     <p class="section-sub">Developer, penetration tester, and practical builder based in Savar, Dhaka.</p>
                 </div>
 
                 <div class="about-grid">
-                    <div class="about-img-wrap reveal">
-                        <div class="about-img">
+                    <div class="about-copy reveal">
+                        <h3>Turning ideas into secure, functional code</h3>
+                        <p>
+                            I am a junior software developer and penetration tester dedicated to mastering
+                            <strong>Python, backend architectures, automation, and cybersecurity &amp; penetration
+                            testing fundamentals</strong>. I believe the best way to master technology is through
+                            practical, real-world execution.
+                        </p>
+                        <p>
+                            From publishing Python libraries on PyPI to developing RESTful services with FastAPI
+                            and Flask, my journey is driven by curiosity about how complex systems work under the hood.
+                        </p>
+
+                        <div class="about-facts">
+                            <div class="fact">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg>
+                                <div>
+                                    <span>Location</span>
+                                    <strong>Savar, Dhaka, Bangladesh</strong>
+                                </div>
+                            </div>
+                            <div class="fact">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg>
+                                <div>
+                                    <span>Focus</span>
+                                    <strong>Python, backend &amp; automation</strong>
+                                </div>
+                            </div>
+                            <div class="fact">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg>
+                                <div>
+                                    <span>Education</span>
+                                    <strong>B.Sc. CSE, East West University</strong>
+                                </div>
+                            </div>
+                            <div class="fact">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg>
+                                <div>
+                                    <span>Interests</span>
+                                    <strong>Cybersecurity &amp; embedded systems</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-figure reveal">
+                        <div class="about-frame">
                             <img src="about.jpg" alt="Mahdi Bin Iqbal working on code" width="1448" height="1086" loading="lazy" decoding="async">
                         </div>
-                        <div class="about-img-badge">
-                            <span><i class="fas fa-map-marker-alt"></i> Savar, Dhaka, Bangladesh</span>
-                            <span><i class="fas fa-shield-alt"></i> Security & Penetration Testing</span>
-                        </div>
-                    </div>
-                    <div class="about-text reveal">
-                        <h3>Turning Ideas Into Secure, Functional Code</h3>
-                        <p>
-                            I am a junior software developer and penetration tester dedicated to mastering <strong>Python, backend architectures, automation, and cybersecurity & penetration testing fundamentals</strong>. I believe the best way to master technology is through practical, real-world execution.
-                        </p>
-                        <p>
-                            From publishing Python libraries on PyPI to developing RESTful services with FastAPI and Flask, my journey is driven by relentless curiosity and curiosity about how complex systems work under the hood.
-                        </p>
-
-                        <div class="about-info-cards">
-                            <div class="info-card">
-                                <i class="fas fa-shield-halved"></i>
-                                <div>
-                                    <h4>Specialization</h4>
-                                    <p>Cybersecurity & Penetration Testing, Backend Systems</p>
-                                </div>
-                            </div>
-                            <div class="info-card">
-                                <i class="fas fa-laptop-code"></i>
-                                <div>
-                                    <h4>Stack</h4>
-                                    <p>Python, FastAPI, Linux, Docker, Bash & Hardware</p>
-                                </div>
-                            </div>
-                            <div class="info-card">
-                                <i class="fas fa-bolt"></i>
-                                <div>
-                                    <h4>Main Goal</h4>
-                                    <p>Build secure, efficient, and impactful software</p>
-                                </div>
-                            </div>
-                            <div class="info-card">
-                                <i class="fas fa-location-dot"></i>
-                                <div>
-                                    <h4>Location</h4>
-                                    <p>Savar, Dhaka, Bangladesh (Remote Friendly)</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="about-stats">
-                            <div class="stat">
-                                <div class="stat-num">10+</div>
-                                <div class="stat-label">Personal Projects</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-num">4+</div>
-                                <div class="stat-label">Core Languages</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-num">100%</div>
-                                <div class="stat-label">Practical Focus</div>
-                            </div>
+                        <div class="about-badge">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>Learning by building · Shipping real projects</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="section" id="skills">
+        <!-- Recognition -->
+        <section class="section" id="recognition">
             <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag">02. TECH STACK</span>
-                    <h2 class="section-title">My <span>Technical Arsenal</span></h2>
-                    <div class="title-underline"></div>
-                    <p class="section-sub">Languages, frameworks, and tools used across my own repositories on GitHub (forked repos excluded).</p>
+                <div class="section-head reveal">
+                    <span class="section-kicker">02 — Recognition</span>
+                    <h2 class="section-title">Built, used &amp; recognized <span>worldwide</span></h2>
+                    <p class="section-sub">My projects have reached real users across the globe.</p>
                 </div>
 
-                <div class="skills-container">
-                    <div class="skill-category-card reveal">
-                        <div class="category-header">
-                            <div class="category-icon"><i class="fas fa-code"></i></div>
-                            <h3>Programming Languages</h3>
-                        </div>
-                        <div class="skill-items">
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fab fa-android"></i> Kotlin</span>
-                                    <span class="skill-pct">85%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="85"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fab fa-python"></i> Python</span>
-                                    <span class="skill-pct">90%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="90"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fas fa-laptop-code"></i> C / C++</span>
-                                    <span class="skill-pct">75%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="75"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fab fa-java"></i> Java</span>
-                                    <span class="skill-pct">65%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="65"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fab fa-js"></i> JavaScript</span>
-                                    <span class="skill-pct">70%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="70"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fas fa-terminal"></i> Bash / Shell</span>
-                                    <span class="skill-pct">80%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="80"></span></div>
-                            </div>
-                        </div>
+                <div class="stats-strip reveal">
+                    <div class="stat-item">
+                        <div class="stat-num">200K+</div>
+                        <div class="stat-label">AstroROM users worldwide</div>
                     </div>
+                    <div class="stat-item">
+                        <div class="stat-num">80K+</div>
+                        <div class="stat-label">Hydra-ESP YouTube views</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">8K+</div>
+                        <div class="stat-label">Android Ports Cloud members</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">500+</div>
+                        <div class="stat-label">EWU Portal app users</div>
+                    </div>
+                </div>
 
-                    <div class="skill-category-card reveal">
-                        <div class="category-header">
-                            <div class="category-icon"><i class="fas fa-server"></i></div>
-                            <h3>Backend & Web</h3>
-                        </div>
-                        <div class="skill-items">
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fas fa-bolt"></i> FastAPI</span>
-                                    <span class="skill-pct">85%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="85"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fas fa-pepper-hot"></i> Flask</span>
-                                    <span class="skill-pct">85%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="85"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fas fa-network-wired"></i> REST APIs & WebSockets</span>
-                                    <span class="skill-pct">80%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="80"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fab fa-html5"></i> HTML5 & CSS3</span>
-                                    <span class="skill-pct">90%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="90"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fas fa-database"></i> SQLite & SQL</span>
-                                    <span class="skill-pct">75%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="75"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fab fa-docker"></i> Docker</span>
-                                    <span class="skill-pct">75%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="75"></span></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category-card reveal">
-                        <div class="category-header">
-                            <div class="category-icon"><i class="fab fa-android"></i></div>
-                            <h3>Android & Systems</h3>
-                        </div>
-                        <div class="skill-items">
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fas fa-mobile-screen-button"></i> Jetpack Compose & Material 3</span>
-                                    <span class="skill-pct">80%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="80"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fas fa-layer-group"></i> MVVM & Clean Architecture</span>
-                                    <span class="skill-pct">75%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="75"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fas fa-database"></i> Android DataStore</span>
-                                    <span class="skill-pct">75%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="75"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fab fa-linux"></i> Linux & Termux</span>
-                                    <span class="skill-pct">85%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="85"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fas fa-microchip"></i> ESP32 & Arduino</span>
-                                    <span class="skill-pct">80%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="80"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fab fa-git-alt"></i> Git & GitHub</span>
-                                    <span class="skill-pct">85%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="85"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fas fa-snowflake"></i> GRUB & Ventoy Theming</span>
-                                    <span class="skill-pct">80%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="80"></span></div>
-                            </div>
-                            <div class="skill-item-row">
-                                <div class="skill-meta">
-                                    <span><i class="fas fa-microchip"></i> Kernel Builds & APatch</span>
-                                    <span class="skill-pct">70%</span>
-                                </div>
-                                <div class="skill-progress-bar"><span data-pct="70"></span></div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="note-card reveal">
+                    <p>
+                        I like turning difficult and repetitive technical work into
+                        <strong>simple, automated, and useful tools</strong>. My goal is not just to build things,
+                        but to make people's time more valuable.
+                    </p>
                 </div>
             </div>
         </section>
 
-        <section class="section section-alt" id="projects">
+        <!-- Services -->
+        <section class="section" id="services">
             <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag">03. PORTFOLIO</span>
-                    <h2 class="section-title">My Own <span>Projects</span></h2>
-                    <div class="title-underline"></div>
+                <div class="section-head reveal">
+                    <span class="section-kicker">03 — Services</span>
+                    <h2 class="section-title">Why hire <span>me</span></h2>
+                    <p class="section-sub">I work across cybersecurity, Android, operating systems, and web development.</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="card service-card reveal">
+                        <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></div>
+                        <h3>Cybersecurity</h3>
+                        <p>Penetration testing, security research, and vulnerability assessment for Android and embedded systems.</p>
+                        <div class="badge-row">
+                            <span class="badge">Penetration Testing</span>
+                            <span class="badge">Security Research</span>
+                            <span class="badge">Vulnerability Assessment</span>
+                        </div>
+                    </article>
+                    <article class="card service-card reveal">
+                        <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-smartphone"></use></svg></div>
+                        <h3>Android Development</h3>
+                        <p>Native Android apps, custom ROMs, system-level modifications, and kernel development.</p>
+                        <div class="badge-row">
+                            <span class="badge">Kotlin</span>
+                            <span class="badge">Jetpack Compose</span>
+                            <span class="badge">Custom ROMs</span>
+                        </div>
+                    </article>
+                    <article class="card service-card reveal">
+                        <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg></div>
+                        <h3>Web Development</h3>
+                        <p>Backend APIs with Python/FastAPI/Flask, full-stack web applications, and database design.</p>
+                        <div class="badge-row">
+                            <span class="badge">FastAPI</span>
+                            <span class="badge">Flask</span>
+                            <span class="badge">REST APIs</span>
+                        </div>
+                    </article>
+                    <article class="card service-card reveal">
+                        <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cpu"></use></svg></div>
+                        <h3>OS &amp; Kernel</h3>
+                        <p>Linux kernel builds, APatch modules, root tools, and system-level software development.</p>
+                        <div class="badge-row">
+                            <span class="badge">Linux Kernel</span>
+                            <span class="badge">APatch Modules</span>
+                            <span class="badge">Root Tools</span>
+                        </div>
+                    </article>
+                    <article class="card service-card reveal">
+                        <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-server"></use></svg></div>
+                        <h3>Server &amp; Security</h3>
+                        <p>Server setup, OS configuration, security hardening, and technical service support.</p>
+                        <div class="badge-row">
+                            <span class="badge">Server Setup</span>
+                            <span class="badge">Hardening</span>
+                            <span class="badge">Docker</span>
+                        </div>
+                    </article>
+                    <article class="card service-card reveal">
+                        <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-wrench"></use></svg></div>
+                        <h3>Technical Support</h3>
+                        <p>Troubleshooting, debugging, and technical consulting for software and system-level tasks.</p>
+                        <div class="badge-row">
+                            <span class="badge">Troubleshooting</span>
+                            <span class="badge">Debugging</span>
+                            <span class="badge">Consulting</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-kicker">04 — Portfolio</span>
+                    <h2 class="section-title">My own <span>projects</span></h2>
                     <p class="section-sub">Hand-crafted applications, libraries, and tools I maintain on GitHub and PyPI.</p>
                 </div>
 
-                <div class="projects-filter reveal">
-                    <button class="filter-btn active" data-filter="all">All Projects</button>
-                    <button class="filter-btn" data-filter="backend">Backend & Web</button>
-                    <button class="filter-btn" data-filter="library">Python Libraries</button>
-                    <button class="filter-btn" data-filter="android">Android App</button>
-                    <button class="filter-btn" data-filter="iot">IoT & Hardware</button>
-                    <button class="filter-btn" data-filter="themes">Boot Themes</button>
-                    <button class="filter-btn" data-filter="kernel">Kernel & Systems</button>
+                <div class="projects-filter reveal" role="group" aria-label="Filter projects by category">
+                    <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count"></span></button>
+                    <button class="filter-btn" type="button" data-filter="backend" aria-pressed="false">Backend <span class="filter-count"></span></button>
+                    <button class="filter-btn" type="button" data-filter="library" aria-pressed="false">Library <span class="filter-count"></span></button>
+                    <button class="filter-btn" type="button" data-filter="android" aria-pressed="false">Android <span class="filter-count"></span></button>
+                    <button class="filter-btn" type="button" data-filter="iot" aria-pressed="false">IoT <span class="filter-count"></span></button>
+                    <button class="filter-btn" type="button" data-filter="kernel" aria-pressed="false">Kernel <span class="filter-count"></span></button>
+                    <button class="filter-btn" type="button" data-filter="themes" aria-pressed="false">Themes <span class="filter-count"></span></button>
                 </div>
 
-                <div class="projects-grid">
-                    <article class="project-card reveal" data-category="themes">
-                        <div class="project-card-header">
-                            <div class="project-folder-icon"><i class="fas fa-snowflake"></i></div>
-                            <div class="project-meta-links">
-                                <a href="https://github.com/mahadihasan9/aurora-boot-themes" target="_blank" rel="noopener noreferrer" title="View Source on GitHub"><i class="fab fa-github"></i></a>
+                <div class="projects-grid" id="projectsGrid">
+
+                    <article class="card project-card reveal" data-category="themes">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://github.com/mahadihasan9/aurora-boot-themes" target="_blank" rel="noopener noreferrer" aria-label="Aurora Boot Themes source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
                             </div>
                         </div>
-                        <div class="project-body">
-                            <h3 class="project-title">Aurora Boot Themes</h3>
-                            <p class="project-desc">
-                                Thirty-five anime-inspired boot designs for GRUB 2 and Ventoy, each with its own full-HD wallpaper. Includes a safe installer that validates, backs up, and rolls back, plus an optional random theme mode on every boot.
-                            </p>
-                            <div class="project-tags">
-                                <span class="tag accent-tag">Boot Themes</span>
-                                <span class="tag">GRUB 2</span>
-                                <span class="tag">Ventoy</span>
-                                <span class="tag">Linux</span>
-                            </div>
+                        <h3 class="project-title">Aurora Boot Themes</h3>
+                        <p class="project-desc">
+                            Thirty-five anime-inspired boot designs for GRUB 2 and Ventoy, each with its own full-HD
+                            wallpaper. Includes a safe installer that validates, backs up, and rolls back, plus an
+                            optional random theme mode on every boot.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">Boot Themes</span>
+                            <span class="badge">GRUB 2</span>
+                            <span class="badge">Ventoy</span>
+                            <span class="badge">Linux</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/mahadihasan9/aurora-boot-themes" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-category="android">
-                        <div class="project-card-header">
-                            <div class="project-folder-icon"><i class="fab fa-android"></i></div>
-                            <div class="project-meta-links">
-                                <a href="https://github.com/mahadihasan9/IronWill/releases/latest" target="_blank" rel="noopener noreferrer" class="apk-link-icon" title="Download APK"><i class="fas fa-download"></i></a>
-                                <a href="https://github.com/mahadihasan9/IronWill" target="_blank" rel="noopener noreferrer" title="View Source on GitHub"><i class="fab fa-github"></i></a>
+                    <article class="card project-card reveal" data-category="android">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-smartphone"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://github.com/mahadihasan9/IronWill/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download IronWill APK" title="Download APK"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg></a>
+                                <a href="https://github.com/mahadihasan9/IronWill" target="_blank" rel="noopener noreferrer" aria-label="IronWill source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
                             </div>
                         </div>
-                        <div class="project-body">
-                            <h3 class="project-title">IronWill — Habit Streak Tracker</h3>
-                            <p class="project-desc">
-                                A privacy-focused Android habit tracker with a live streak counter, multiple timers, rank progression, motivational reminders, and encrypted backups. Optional PIN and app-disguise modes keep your data local and personal.
-                            </p>
-                            <div class="pypi-action-row">
-                                <a href="https://github.com/mahadihasan9/IronWill" target="_blank" rel="noopener noreferrer" class="pypi-doc-btn">
-                                    <i class="fab fa-github"></i> View Source
-                                </a>
-                                <a href="https://github.com/mahadihasan9/IronWill/releases/latest" target="_blank" rel="noopener noreferrer" class="pypi-doc-btn">
-                                    <i class="fas fa-download"></i> Download APK
-                                </a>
-                            </div>
-                            <div class="project-tags">
-                                <span class="tag accent-tag">Android</span>
-                                <span class="tag">Kotlin</span>
-                                <span class="tag">Jetpack Compose</span>
-                                <span class="tag">Privacy</span>
-                            </div>
+                        <h3 class="project-title">IronWill — Habit Streak Tracker</h3>
+                        <p class="project-desc">
+                            A privacy-focused Android habit tracker with a live streak counter, multiple timers, rank
+                            progression, motivational reminders, and encrypted backups. Optional PIN and app-disguise
+                            modes keep your data local and personal.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">Android</span>
+                            <span class="badge">Kotlin</span>
+                            <span class="badge">Jetpack Compose</span>
+                            <span class="badge">Privacy</span>
                         </div>
-                    </article>
-                    <article class="project-card reveal" data-category="library">
-                        <div class="project-card-header">
-                            <div class="project-folder-icon"><i class="fas fa-shield-cat"></i></div>
-                            <div class="project-meta-links">
-                                <a href="https://pypi.org/project/cryzen/" target="_blank" rel="noopener noreferrer" class="pypi-link-icon" title="View on PyPI"><i class="fab fa-python"></i></a>
-                                <a href="https://github.com/mahadihasan9/cryzen" target="_blank" rel="noopener noreferrer" title="View Source on GitHub"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <h3 class="project-title">cryzen — Python Encryption Library</h3>
-                            <p class="project-desc">
-                                A compact Python cryptography library that bundles three reversible ciphers (XOR, URL-safe base64 tokens, AES-256-CBC) and three hash schemes (BLAKE2b, SHA-256, PBKDF2-HMAC-SHA512) behind friendly, well-documented APIs.
-                            </p>
-                            <div class="pip-install-box">
-                                <code>pip install cryzen</code>
-                                <button class="pip-copy-btn" data-copy="pip install cryzen" aria-label="Copy install command" title="Copy"><i class="far fa-copy"></i></button>
-                            </div>
-                            <div class="pypi-action-row">
-                                <a href="https://pypi.org/project/cryzen/" target="_blank" rel="noopener noreferrer" class="pypi-doc-btn">
-                                    <i class="fab fa-python"></i> View Docs on PyPI
-                                </a>
-                            </div>
-                            <div class="project-tags">
-                                <span class="tag pypi-tag">PyPI</span>
-                                <span class="tag accent-tag">Cryptography</span>
-                                <span class="tag">AES</span>
-                                <span class="tag">Hashing</span>
-                            </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/mahadihasan9/IronWill" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
+                            <a href="https://github.com/mahadihasan9/IronWill/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg> Download APK
+                            </a>
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-category="library">
-                        <div class="project-card-header">
-                            <div class="project-folder-icon"><i class="fas fa-cubes"></i></div>
-                            <div class="project-meta-links">
-                                <a href="https://pypi.org/project/osman-hadi/" target="_blank" rel="noopener noreferrer" class="pypi-link-icon" title="View on PyPI"><i class="fab fa-python"></i></a>
-                                <a href="https://github.com/mahadihasan9/Osman_Hadi" target="_blank" rel="noopener noreferrer" title="View Source on GitHub"><i class="fab fa-github"></i></a>
+                    <article class="card project-card reveal" data-category="library">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://pypi.org/project/cryzen/" target="_blank" rel="noopener noreferrer" aria-label="cryzen on PyPI" title="View on PyPI"><svg class="icon" aria-hidden="true"><use href="#icon-package"></use></svg></a>
+                                <a href="https://github.com/mahadihasan9/cryzen" target="_blank" rel="noopener noreferrer" aria-label="cryzen source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
                             </div>
                         </div>
-                        <div class="project-body">
-                            <h3 class="project-title">osman-hadi — Python Library</h3>
-                            <p class="project-desc">
-                                Osman Hadi Archive is a Python library that documents and showcases the life, achievements, and revolutionary activities of Osman Hadi. It uses ASCII art, banners, and structured textual content to make console output engaging. The library is fully bilingual (English & Bengali) and designed for educational and commemorative purposes.
-                            </p>
-                            <div class="pip-install-box">
-                                <code>pip install osman-hadi</code>
-                                <button class="pip-copy-btn" data-copy="pip install osman-hadi" aria-label="Copy install command" title="Copy"><i class="far fa-copy"></i></button>
-                            </div>
-                            <div class="pypi-action-row">
-                                <a href="https://pypi.org/project/osman-hadi/" target="_blank" rel="noopener noreferrer" class="pypi-doc-btn">
-                                    <i class="fab fa-python"></i> View Docs on PyPI
-                                </a>
-                            </div>
-                            <div class="project-tags">
-                                <span class="tag pypi-tag">PyPI</span>
-                                <span class="tag">Python</span>
-                                <span class="tag">Library</span>
-                            </div>
+                        <h3 class="project-title">cryzen — Python Encryption Library</h3>
+                        <p class="project-desc">
+                            A compact Python cryptography library that bundles three reversible ciphers (XOR, URL-safe
+                            base64 tokens, AES-256-CBC) and three hash schemes (BLAKE2b, SHA-256, PBKDF2-HMAC-SHA512)
+                            behind friendly, well-documented APIs.
+                        </p>
+                        <div class="pip-box">
+                            <code>pip install cryzen</code>
+                            <button class="copy-btn" type="button" data-copy="pip install cryzen" aria-label="Copy pip install cryzen" title="Copy command">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                            </button>
                         </div>
-                    </article>
-
-                    <article class="project-card reveal" data-category="backend">
-                        <div class="project-card-header">
-                            <div class="project-folder-icon"><i class="far fa-folder"></i></div>
-                            <div class="project-meta-links">
-                                <a href="https://github.com/mahadihasan9/Personal-group-chat-pro" target="_blank" rel="noopener noreferrer" title="View Source"><i class="fab fa-github"></i></a>
-                            </div>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">PyPI</span>
+                            <span class="badge">Cryptography</span>
+                            <span class="badge">AES</span>
+                            <span class="badge">Hashing</span>
                         </div>
-                        <div class="project-body">
-                            <h3 class="project-title">Personal-group-chat-pro</h3>
-                            <p class="project-desc">
-                                A mobile-first real-time private chat app built with Flask and Flask-SocketIO. Supports password-protected rooms, image sharing, message reactions, swipe-to-reply, typing indicators, and JSON persistence — tuned for Termux and local networks.
-                            </p>
-                            <div class="project-tags">
-                                <span class="tag">Flask-SocketIO</span>
-                                <span class="tag">WebSockets</span>
-                                <span class="tag">Real-Time</span>
-                                <span class="tag">Termux</span>
-                            </div>
+                        <div class="project-actions">
+                            <a href="https://pypi.org/project/cryzen/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-package"></use></svg> View on PyPI
+                            </a>
+                            <a href="https://github.com/mahadihasan9/cryzen" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-category="backend">
-                        <div class="project-card-header">
-                            <div class="project-folder-icon"><i class="far fa-folder"></i></div>
-                            <div class="project-meta-links">
-                                <a href="https://github.com/mahadihasan9/FastAPI_project" target="_blank" rel="noopener noreferrer" title="View Source"><i class="fab fa-github"></i></a>
+                    <article class="card project-card reveal" data-category="library">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-package"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://pypi.org/project/osman-hadi/" target="_blank" rel="noopener noreferrer" aria-label="osman-hadi on PyPI" title="View on PyPI"><svg class="icon" aria-hidden="true"><use href="#icon-package"></use></svg></a>
+                                <a href="https://github.com/mahadihasan9/Osman_Hadi" target="_blank" rel="noopener noreferrer" aria-label="osman-hadi source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
                             </div>
                         </div>
-                        <div class="project-body">
-                            <h3 class="project-title">FastAPI_project</h3>
-                            <p class="project-desc">
-                                A FastAPI photo API with a secure admin dashboard that uploads and compresses images to a 1–100 KB target. Serves random and specific photos through API-key-protected endpoints, with rate limiting and anti-scraping middleware.
-                            </p>
-                            <div class="project-tags">
-                                <span class="tag">FastAPI</span>
-                                <span class="tag">SQLAlchemy</span>
-                                <span class="tag">Pillow</span>
-                                <span class="tag">Docker</span>
-                            </div>
+                        <h3 class="project-title">osman-hadi — Python Library</h3>
+                        <p class="project-desc">
+                            Osman Hadi Archive is a Python library that documents and showcases the life, achievements,
+                            and revolutionary activities of Osman Hadi. It uses ASCII art, banners, and structured
+                            textual content to make console output engaging. The library is fully bilingual
+                            (English &amp; Bengali) and designed for educational and commemorative purposes.
+                        </p>
+                        <div class="pip-box">
+                            <code>pip install osman-hadi</code>
+                            <button class="copy-btn" type="button" data-copy="pip install osman-hadi" aria-label="Copy pip install osman-hadi" title="Copy command">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                            </button>
                         </div>
-                    </article>
-
-                    <article class="project-card reveal" data-category="iot">
-                        <div class="project-card-header">
-                            <div class="project-folder-icon"><i class="far fa-folder"></i></div>
-                            <div class="project-meta-links">
-                                <a href="https://github.com/mahadihasan9/ESP32TelegramBot" target="_blank" rel="noopener noreferrer" title="View Source"><i class="fab fa-github"></i></a>
-                            </div>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">PyPI</span>
+                            <span class="badge">Python</span>
+                            <span class="badge">Library</span>
                         </div>
-                        <div class="project-body">
-                            <h3 class="project-title">ESP32 Telegram Bot</h3>
-                            <p class="project-desc">
-                                A lightweight, memory-efficient Telegram Bot library for ESP32 built on ArduinoJson 7. Uses filter deserialization and buffer pre-allocation to keep heap usage low, with 64-bit ID support and reliable update-offset tracking.
-                            </p>
-                            <div class="project-tags">
-                                <span class="tag accent-tag">ESP32</span>
-                                <span class="tag">ArduinoJson</span>
-                                <span class="tag">C++</span>
-                                <span class="tag">Library</span>
-                            </div>
+                        <div class="project-actions">
+                            <a href="https://pypi.org/project/osman-hadi/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-package"></use></svg> View on PyPI
+                            </a>
+                            <a href="https://github.com/mahadihasan9/Osman_Hadi" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-category="android">
-                        <div class="project-card-header">
-                            <div class="project-folder-icon"><i class="far fa-folder"></i></div>
-                            <div class="project-meta-links">
-                                <a href="https://github.com/mahadihasan9/build-apk-in-termux" target="_blank" rel="noopener noreferrer" title="View Source"><i class="fab fa-github"></i></a>
+                    <article class="card project-card reveal" data-category="backend">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-message"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://github.com/mahadihasan9/Personal-group-chat-pro" target="_blank" rel="noopener noreferrer" aria-label="Personal-group-chat-pro source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
                             </div>
                         </div>
-                        <div class="project-body">
-                            <h3 class="project-title">build-apk-in-termux</h3>
-                            <p class="project-desc">
-                                A self-contained Android build system for Linux and Termux that compiles mixed Java and native C/C++ (JNI) projects into aligned, signed APKs with a single <code>make</code> — no Gradle or Android Studio required.
-                            </p>
-                            <div class="project-tags">
-                                <span class="tag">Termux</span>
-                                <span class="tag">Linux</span>
-                                <span class="tag">Java / C++</span>
-                                <span class="tag">Make</span>
-                            </div>
+                        <h3 class="project-title">Personal-group-chat-pro</h3>
+                        <p class="project-desc">
+                            A mobile-first real-time private chat app built with Flask and Flask-SocketIO. Supports
+                            password-protected rooms, image sharing, message reactions, swipe-to-reply, typing
+                            indicators, and JSON persistence — tuned for Termux and local networks.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">Backend</span>
+                            <span class="badge">Flask-SocketIO</span>
+                            <span class="badge">WebSockets</span>
+                            <span class="badge">Real-Time</span>
+                            <span class="badge">Termux</span>
                         </div>
-                    </article>
-
-                    <article class="project-card reveal" data-category="backend">
-                        <div class="project-card-header">
-                            <div class="project-folder-icon"><i class="far fa-folder"></i></div>
-                            <div class="project-meta-links">
-                                <a href="https://github.com/mahadihasan9/small-video-sharing-website" target="_blank" rel="noopener noreferrer" title="View Source"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <h3 class="project-title">Small Video Sharing Platform</h3>
-                            <p class="project-desc">
-                                ProtectedTube — a self-hosted Flask photo and video gallery with admin and standard-user tiers. Media is stored in SQLite BLOBs, with HTTP Range streaming for smooth video seeking and automatic VACUUM cleanup after deletion.
-                            </p>
-                            <div class="project-tags">
-                                <span class="tag">Flask</span>
-                                <span class="tag">SQLite BLOB</span>
-                                <span class="tag">Streaming</span>
-                                <span class="tag">Media</span>
-                            </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/mahadihasan9/Personal-group-chat-pro" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-category="backend">
-                        <div class="project-card-header">
-                            <div class="project-folder-icon"><i class="far fa-folder"></i></div>
-                            <div class="project-meta-links">
-                                <a href="https://github.com/mahadihasan9/WoW-game-for-telegram" target="_blank" rel="noopener noreferrer" title="View Source"><i class="fab fa-github"></i></a>
+                    <article class="card project-card reveal" data-category="backend">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-server"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://github.com/mahadihasan9/FastAPI_project" target="_blank" rel="noopener noreferrer" aria-label="FastAPI_project source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
                             </div>
                         </div>
-                        <div class="project-body">
-                            <h3 class="project-title">WoW RPG Game Bot</h3>
-                            <p class="project-desc">
-                                Battle Nexus — a Python Telegram RPG where players hunt animals, build a personal zoo, battle friends in PvP or PvE, bet coins in mini-games, and climb the leaderboard.
-                            </p>
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Telegram Bot</span>
-                                <span class="tag">RPG</span>
-                                <span class="tag">Game</span>
-                            </div>
+                        <h3 class="project-title">FastAPI_project</h3>
+                        <p class="project-desc">
+                            A FastAPI photo API with a secure admin dashboard that uploads and compresses images to a
+                            1–100 KB target. Serves random and specific photos through API-key-protected endpoints,
+                            with rate limiting and anti-scraping middleware.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">Backend</span>
+                            <span class="badge">FastAPI</span>
+                            <span class="badge">SQLAlchemy</span>
+                            <span class="badge">Pillow</span>
+                            <span class="badge">Docker</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/mahadihasan9/FastAPI_project" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-category="kernel">
-                        <div class="project-card-header">
-                            <div class="project-folder-icon"><i class="fas fa-microchip"></i></div>
-                            <div class="project-meta-links">
-                                <a href="https://github.com/mahadihasan9/earth-kernel-fix-apatch" target="_blank" rel="noopener noreferrer" title="View Source"><i class="fab fa-github"></i></a>
+                    <article class="card project-card reveal" data-category="iot">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cpu"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://github.com/mahadihasan9/ESP32TelegramBot" target="_blank" rel="noopener noreferrer" aria-label="ESP32 Telegram Bot source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
                             </div>
                         </div>
-                        <div class="project-body">
-                            <h3 class="project-title">Earth Kernel — APatch Build</h3>
-                            <p class="project-desc">
-                                APatch-ready Linux 4.19 kernel build toolkit for the Xiaomi earth (Redmi 12C / POCO C55). Builds the vendor kernel in a throw-away Docker container, verifies KernelPatch compatibility, and repacks stock-format boot images with sideload and fastboot packages.
-                            </p>
-                            <div class="project-tags">
-                                <span class="tag accent-tag">Kernel</span>
-                                <span class="tag">C</span>
-                                <span class="tag">Docker</span>
-                                <span class="tag">APatch</span>
-                            </div>
+                        <h3 class="project-title">ESP32 Telegram Bot</h3>
+                        <p class="project-desc">
+                            A lightweight, memory-efficient Telegram Bot library for ESP32 built on ArduinoJson 7.
+                            Uses filter deserialization and buffer pre-allocation to keep heap usage low, with
+                            64-bit ID support and reliable update-offset tracking.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">ESP32</span>
+                            <span class="badge">ArduinoJson</span>
+                            <span class="badge">C++</span>
+                            <span class="badge">Library</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/mahadihasan9/ESP32TelegramBot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
                         </div>
                     </article>
+
+                    <article class="card project-card reveal" data-category="android">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-terminal"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://github.com/mahadihasan9/build-apk-in-termux" target="_blank" rel="noopener noreferrer" aria-label="build-apk-in-termux source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+                            </div>
+                        </div>
+                        <h3 class="project-title">build-apk-in-termux</h3>
+                        <p class="project-desc">
+                            A self-contained Android build system for Linux and Termux that compiles mixed Java and
+                            native C/C++ (JNI) projects into aligned, signed APKs with a single <code>make</code> —
+                            no Gradle or Android Studio required.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">Android</span>
+                            <span class="badge">Termux</span>
+                            <span class="badge">Linux</span>
+                            <span class="badge">Java / C++</span>
+                            <span class="badge">Make</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/mahadihasan9/build-apk-in-termux" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card project-card reveal" data-category="backend">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://github.com/mahadihasan9/small-video-sharing-website" target="_blank" rel="noopener noreferrer" aria-label="Small Video Sharing Platform source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+                            </div>
+                        </div>
+                        <h3 class="project-title">Small Video Sharing Platform</h3>
+                        <p class="project-desc">
+                            ProtectedTube — a self-hosted Flask photo and video gallery with admin and standard-user
+                            tiers. Media is stored in SQLite BLOBs, with HTTP Range streaming for smooth video seeking
+                            and automatic VACUUM cleanup after deletion.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">Backend</span>
+                            <span class="badge">Flask</span>
+                            <span class="badge">SQLite BLOB</span>
+                            <span class="badge">Streaming</span>
+                            <span class="badge">Media</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/mahadihasan9/small-video-sharing-website" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card project-card reveal" data-category="backend">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://github.com/mahadihasan9/WoW-game-for-telegram" target="_blank" rel="noopener noreferrer" aria-label="WoW RPG Game Bot source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+                            </div>
+                        </div>
+                        <h3 class="project-title">WoW RPG Game Bot</h3>
+                        <p class="project-desc">
+                            Battle Nexus — a Python Telegram RPG where players hunt animals, build a personal zoo,
+                            battle friends in PvP or PvE, bet coins in mini-games, and climb the leaderboard.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">Backend</span>
+                            <span class="badge">Python</span>
+                            <span class="badge">Telegram Bot</span>
+                            <span class="badge">RPG</span>
+                            <span class="badge">Game</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/mahadihasan9/WoW-game-for-telegram" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card project-card reveal" data-category="kernel">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cpu"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://github.com/mahadihasan9/earth-kernel-fix-apatch" target="_blank" rel="noopener noreferrer" aria-label="Earth Kernel APatch Build source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+                            </div>
+                        </div>
+                        <h3 class="project-title">Earth Kernel — APatch Build</h3>
+                        <p class="project-desc">
+                            APatch-ready Linux 4.19 kernel build toolkit for the Xiaomi earth (Redmi 12C / POCO C55).
+                            Builds the vendor kernel in a throw-away Docker container, verifies KernelPatch
+                            compatibility, and repacks stock-format boot images with sideload and fastboot packages.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">Kernel</span>
+                            <span class="badge">C</span>
+                            <span class="badge">Docker</span>
+                            <span class="badge">APatch</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/mahadihasan9/earth-kernel-fix-apatch" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card project-card reveal" data-category="android iot">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-smartphone"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://github.com/mahadihasan9/android-native-imgui" target="_blank" rel="noopener noreferrer" aria-label="android-native-imgui source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+                            </div>
+                        </div>
+                        <h3 class="project-title">android-native-imgui</h3>
+                        <p class="project-desc">
+                            A standalone Dear ImGui overlay for rooted Android. Write your menu in C++, build one
+                            binary with the Android NDK, push and run as root — no Android Studio, no Gradle, no app
+                            package. Includes OpenGL ES 3 renderer, HTTPS/TLS, image and video support.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">Android</span>
+                            <span class="badge">IoT</span>
+                            <span class="badge">C++</span>
+                            <span class="badge">NDK</span>
+                            <span class="badge">Dear ImGui</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/mahadihasan9/android-native-imgui" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card project-card reveal" data-category="kernel">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cpu"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://github.com/mahadihasan9/nb9-hook" target="_blank" rel="noopener noreferrer" aria-label="nb9-hook source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+                            </div>
+                        </div>
+                        <h3 class="project-title">nb9-hook</h3>
+                        <p class="project-desc">
+                            Out-of-tree Linux kernel drivers (4.19) for the Xiaomi earth family (Redmi 12C / POCO C55).
+                            Implements RT/NB9 and QX userspace ABIs via ioctl hooks and char devices, works with
+                            APatch / KernelPatch root. Includes process memory R/W, hide/recover, breakpoints, gyro
+                            and touch injection.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">Kernel</span>
+                            <span class="badge">C</span>
+                            <span class="badge">Linux</span>
+                            <span class="badge">APatch</span>
+                            <span class="badge">Driver</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/mahadihasan9/nb9-hook" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card project-card reveal" data-category="android iot">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-wifi"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://github.com/mahadihasan9/MW305RControl" target="_blank" rel="noopener noreferrer" aria-label="MW305R Control source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+                            </div>
+                        </div>
+                        <h3 class="project-title">MW305R Control</h3>
+                        <p class="project-desc">
+                            A native Android control panel for the MERCUSYS / TP-Link MW305R router, written in Kotlin
+                            with Jetpack Compose. Talks directly to the router's TDDP web API — live client
+                            monitoring, block/unblock devices, Wi-Fi &amp; DHCP config, port forwarding, parental
+                            controls, and English / বাংলা support.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">Android</span>
+                            <span class="badge">IoT</span>
+                            <span class="badge">Kotlin</span>
+                            <span class="badge">Jetpack Compose</span>
+                            <span class="badge">বাংলা</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/mahadihasan9/MW305RControl" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card project-card reveal" data-category="library">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://marketplace.visualstudio.com/items?itemName=mahdibiniqbal.hex-to-any" target="_blank" rel="noopener noreferrer" aria-label="Hex to Any on VS Code Marketplace" title="Install in VS Code Marketplace"><svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg></a>
+                                <a href="https://github.com/mahadihasan9/hex-to-any" target="_blank" rel="noopener noreferrer" aria-label="Hex to Any source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+                            </div>
+                        </div>
+                        <h3 class="project-title">Hex to Any</h3>
+                        <p class="project-desc">
+                            A VS Code extension that converts any number, IEEE 754 float, text or byte sequence between
+                            decimal, hex, binary, octal and ASCII. Hover to convert, shortcut to replace in place, and
+                            a built-in converter panel. Built for firmware, embedded and low-level development.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">Library</span>
+                            <span class="badge">VS Code</span>
+                            <span class="badge">Extension</span>
+                            <span class="badge">TypeScript</span>
+                            <span class="badge">Converter</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://marketplace.visualstudio.com/items?itemName=mahdibiniqbal.hex-to-any" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg> Marketplace
+                            </a>
+                            <a href="https://github.com/mahadihasan9/hex-to-any" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card project-card reveal" data-category="library">
+                        <div class="project-top">
+                            <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#icon-database"></use></svg></div>
+                            <div class="project-links">
+                                <a href="https://github.com/mahadihasan9/indexOfArray" target="_blank" rel="noopener noreferrer" aria-label="Index of Array source on GitHub" title="View source on GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+                            </div>
+                        </div>
+                        <h3 class="project-title">Index of Array</h3>
+                        <p class="project-desc">
+                            A VS Code extension that shows array contents with their indices when you hover over a
+                            variable. Supports C/C++ and Python — 1D, 2D, 3D arrays, strings, dicts, vectors and more.
+                            Includes an Array Inspector panel with filter, sticky headers and click-to-copy expressions.
+                        </p>
+                        <div class="project-tags">
+                            <span class="badge badge-accent">Library</span>
+                            <span class="badge">VS Code</span>
+                            <span class="badge">Extension</span>
+                            <span class="badge">TypeScript</span>
+                            <span class="badge">C/C++</span>
+                            <span class="badge">Python</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/mahadihasan9/indexOfArray" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> Source
+                            </a>
+                        </div>
+                    </article>
+
                 </div>
+
+                <p class="projects-more reveal">
+                    And more on
+                    <a href="https://github.com/mahadihasan9?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg></a>
+                </p>
             </div>
         </section>
 
-        <section class="section section-alt" id="stats">
+        <!-- Skills -->
+        <section class="section" id="skills">
             <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag">04. ACTIVITY</span>
-                    <h2 class="section-title">GitHub <span>Metrics</span></h2>
-                    <div class="title-underline"></div>
-                    <p class="section-sub">Live statistics from my GitHub profile (@mahadihasan9), refreshed automatically.</p>
-                    <div class="gh-updated" id="ghUpdated"></div>
+                <div class="section-head reveal">
+                    <span class="section-kicker">05 — Tech stack</span>
+                    <h2 class="section-title">My technical <span>arsenal</span></h2>
+                    <p class="section-sub">Languages, frameworks, and tools I work with.</p>
                 </div>
 
-                <div class="github-stats-wrap reveal" id="githubStats">
-                    <div class="gh-stat-card">
-                        <div class="gh-stat-icon"><i class="fas fa-book-bookmark"></i></div>
-                        <div class="gh-stat-value" id="ghRepos">--</div>
-                        <div class="gh-stat-label">Public Repositories</div>
-                    </div>
-                    <div class="gh-stat-card">
-                        <div class="gh-stat-icon"><i class="fas fa-users"></i></div>
-                        <div class="gh-stat-value" id="ghFollowers">--</div>
-                        <div class="gh-stat-label">Followers</div>
-                    </div>
-                    <div class="gh-stat-card">
-                        <div class="gh-stat-icon"><i class="fas fa-user-plus"></i></div>
-                        <div class="gh-stat-value" id="ghFollowing">--</div>
-                        <div class="gh-stat-label">Following</div>
-                    </div>
-                    <div class="gh-stat-card">
-                        <div class="gh-stat-icon"><i class="fas fa-star"></i></div>
-                        <div class="gh-stat-value" id="ghStars">--</div>
-                        <div class="gh-stat-label">Total Stars Earned</div>
-                    </div>
-                    <div class="gh-langs-card">
-                        <div class="gh-langs-header">
-                            <i class="fas fa-code"></i>
-                            <h4>Top Languages</h4>
+                <div class="skills-grid">
+                    <article class="card skill-card reveal">
+                        <div class="skill-head">
+                            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg></div>
+                            <h3>Programming Languages</h3>
                         </div>
-                        <div class="gh-langs-list" id="ghLangs">
-                            <div class="gh-loading">Loading GitHub metrics…</div>
+                        <div class="badge-row">
+                            <span class="badge badge-accent">Kotlin</span>
+                            <span class="badge badge-accent">Python</span>
+                            <span class="badge">C / C++</span>
+                            <span class="badge">Java</span>
+                            <span class="badge">JavaScript</span>
+                            <span class="badge">Bash / Shell</span>
                         </div>
+                    </article>
+
+                    <article class="card skill-card reveal">
+                        <div class="skill-head">
+                            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-server"></use></svg></div>
+                            <h3>Backend &amp; Web</h3>
+                        </div>
+                        <div class="badge-row">
+                            <span class="badge badge-accent">FastAPI</span>
+                            <span class="badge badge-accent">Flask</span>
+                            <span class="badge">REST APIs &amp; WebSockets</span>
+                            <span class="badge">HTML5 &amp; CSS3</span>
+                            <span class="badge">SQLite &amp; SQL</span>
+                            <span class="badge">Docker</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card reveal">
+                        <div class="skill-head">
+                            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cpu"></use></svg></div>
+                            <h3>Android &amp; Systems</h3>
+                        </div>
+                        <div class="badge-row">
+                            <span class="badge">Jetpack Compose &amp; Material 3</span>
+                            <span class="badge">MVVM &amp; Clean Architecture</span>
+                            <span class="badge">Android DataStore</span>
+                            <span class="badge">Linux &amp; Termux</span>
+                            <span class="badge">ESP32 &amp; Arduino</span>
+                            <span class="badge">Git &amp; GitHub</span>
+                            <span class="badge">GRUB &amp; Ventoy Theming</span>
+                            <span class="badge">Kernel Builds &amp; APatch</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education + GitHub stats -->
+        <section class="section" id="education">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-kicker">06 — Education</span>
+                    <h2 class="section-title">My <span>education</span></h2>
+                    <p class="section-sub">Academic background and qualifications.</p>
+                </div>
+
+                <div class="timeline">
+                    <article class="timeline-item reveal">
+                        <span class="timeline-date">2026 — 2029</span>
+                        <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+                        <p class="timeline-place"><strong>East West University</strong>, Dhaka, Bangladesh</p>
+                        <div class="badge-row">
+                            <span class="badge">2nd semester</span>
+                            <span class="badge badge-accent">CGPA 4.00 / 4.00</span>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <span class="timeline-date">Schooling</span>
+                        <h3>Secondary School Certificate (SSC)</h3>
+                        <p class="timeline-place"><strong>Ideal School and College</strong>, Motijheel, Dhaka</p>
+                        <div class="badge-row">
+                            <span class="badge badge-accent">GPA 5.00 / 5.00</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="sub-section" id="stats">
+                    <div class="sub-head reveal">
+                        <span class="section-kicker">Live from GitHub</span>
+                        <h3 class="sub-title">My GitHub <span>stats</span></h3>
+                        <p class="section-sub">
+                            Auto-updated from
+                            <a href="https://github.com/mahadihasan9" target="_blank" rel="noopener noreferrer">@mahadihasan9</a>
+                            by GitHub Actions.
+                        </p>
+                    </div>
+
+                    <div class="gh-wrap reveal" id="githubStats">
+                        <div class="card gh-card">
+                            <div class="gh-icon"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg></div>
+                            <div class="gh-value" id="ghRepos">--</div>
+                            <div class="gh-label">Public repositories</div>
+                        </div>
+                        <div class="card gh-card">
+                            <div class="gh-icon"><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg></div>
+                            <div class="gh-value" id="ghFollowers">--</div>
+                            <div class="gh-label">Followers</div>
+                        </div>
+                        <div class="card gh-card">
+                            <div class="gh-icon"><svg class="icon" aria-hidden="true"><use href="#icon-user-plus"></use></svg></div>
+                            <div class="gh-value" id="ghFollowing">--</div>
+                            <div class="gh-label">Following</div>
+                        </div>
+                        <div class="card gh-card">
+                            <div class="gh-icon"><svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg></div>
+                            <div class="gh-value" id="ghStars">--</div>
+                            <div class="gh-label">Total stars earned</div>
+                        </div>
+
+                        <div class="card gh-langs-card">
+                            <div class="gh-langs-head">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg>
+                                <h4>Top languages</h4>
+                            </div>
+                            <div class="gh-langs" id="ghLangs">
+                                <div class="gh-loading">Loading GitHub metrics…</div>
+                            </div>
+                            <div class="gh-updated" id="ghUpdated"></div>
+                        </div>
+                    </div>
+
+                    <div class="gh-cta reveal">
+                        <a href="https://github.com/mahadihasan9" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                            View GitHub profile
+                            <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Contact -->
         <section class="section" id="contact">
             <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag">05. CONNECT</span>
-                    <h2 class="section-title">Get In <span>Touch</span></h2>
-                    <div class="title-underline"></div>
-                    <p class="section-sub">Have an interesting project, security assessment, or collaboration opportunity? Let's talk!</p>
+                <div class="section-head reveal">
+                    <span class="section-kicker">07 — Contact</span>
+                    <h2 class="section-title">Get in <span>touch</span></h2>
+                    <p class="section-sub">Have a project idea, security query, or collaboration? Send me a message.</p>
                 </div>
 
                 <div class="contact-grid">
                     <div class="contact-info reveal">
-                        <a class="contact-card" href="mailto:islammdmahadi942@gmail.com">
-                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <a class="card contact-card" href="mailto:islammdmahadi942@gmail.com">
+                            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></div>
                             <div>
-                                <div class="label">Primary Email</div>
-                                <div class="value">islammdmahadi942@gmail.com</div>
+                                <span class="contact-label">Primary email</span>
+                                <strong class="contact-value">islammdmahadi942@gmail.com</strong>
                             </div>
                         </a>
 
-                        <a class="contact-card" href="mailto:mahdi.bin.iqbal.x1@gmail.com">
-                            <div class="contact-icon"><i class="far fa-envelope"></i></div>
+                        <a class="card contact-card" href="mailto:mahdi.bin.iqbal.x1@gmail.com">
+                            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></div>
                             <div>
-                                <div class="label">Secondary Email</div>
-                                <div class="value">mahdi.bin.iqbal.x1@gmail.com</div>
+                                <span class="contact-label">Secondary email</span>
+                                <strong class="contact-value">mahdi.bin.iqbal.x1@gmail.com</strong>
                             </div>
                         </a>
 
-                        <a class="contact-card" href="https://t.me/mahadihasan099" target="_blank" rel="noopener noreferrer">
-                            <div class="contact-icon"><i class="fab fa-telegram-plane"></i></div>
+                        <a class="card contact-card" href="https://t.me/mahadihasan099" target="_blank" rel="noopener noreferrer">
+                            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-send"></use></svg></div>
                             <div>
-                                <div class="label">Telegram</div>
-                                <div class="value">@mahadihasan099</div>
+                                <span class="contact-label">Telegram</span>
+                                <strong class="contact-value">@mahadihasan099</strong>
                             </div>
                         </a>
 
-                        <a class="contact-card" href="https://wa.me/+8801701902728" target="_blank" rel="noopener noreferrer">
-                            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                        <a class="card contact-card" href="https://wa.me/+8801701902728" target="_blank" rel="noopener noreferrer">
+                            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg></div>
                             <div>
-                                <div class="label">WhatsApp</div>
-                                <div class="value">+880 1701 902728</div>
+                                <span class="contact-label">WhatsApp</span>
+                                <strong class="contact-value">+880 1701 902728</strong>
                             </div>
                         </a>
 
-                        <a class="contact-card" href="https://www.facebook.com/mahdibiniqbal999" target="_blank" rel="noopener noreferrer">
-                            <div class="contact-icon"><i class="fab fa-facebook-f"></i></div>
+                        <a class="card contact-card" href="https://www.facebook.com/mahdibiniqbal999" target="_blank" rel="noopener noreferrer">
+                            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></div>
                             <div>
-                                <div class="label">Facebook</div>
-                                <div class="value">Mahdi Bin Iqbal</div>
+                                <span class="contact-label">Facebook</span>
+                                <strong class="contact-value">Mahdi Bin Iqbal</strong>
                             </div>
                         </a>
 
-                        <div class="contact-card">
-                            <div class="contact-icon"><i class="fas fa-map-pin"></i></div>
+                        <div class="card contact-card contact-card-static">
+                            <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg></div>
                             <div>
-                                <div class="label">Location</div>
-                                <div class="value">Savar, Dhaka, Bangladesh</div>
+                                <span class="contact-label">Location</span>
+                                <strong class="contact-value">Savar, Dhaka, Bangladesh</strong>
                             </div>
                         </div>
                     </div>
 
-                    <div class="contact-form-wrap reveal">
-                        <form id="contactForm" action="mailto:islammdmahadi942@gmail.com" method="POST" enctype="text/plain">
-                            <div class="form-group">
-                                <label for="form-name">Your Full Name</label>
-                                <input type="text" id="form-name" name="Name" class="form-control" placeholder="Enter your name" required>
+                    <div class="card contact-form-wrap reveal">
+                        <form id="contactForm" class="contact-form" action="mailto:islammdmahadi942@gmail.com" method="post" enctype="text/plain">
+                            <div class="field">
+                                <label for="contactName">Your name</label>
+                                <input id="contactName" name="name" type="text" placeholder="Your full name" required autocomplete="name">
                             </div>
-                            <div class="form-group">
-                                <label for="form-email">Your Email Address</label>
-                                <input type="email" id="form-email" name="Email" class="form-control" placeholder="example@domain.com" required>
+                            <div class="field">
+                                <label for="contactEmail">Email address</label>
+                                <input id="contactEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
                             </div>
-                            <div class="form-group">
-                                <label for="form-subject">Subject</label>
-                                <input type="text" id="form-subject" name="Subject" class="form-control" placeholder="Project inquiry / Security assessment" required>
+                            <div class="field">
+                                <label for="contactSubject">Subject</label>
+                                <input id="contactSubject" name="subject" type="text" placeholder="Project inquiry / security assessment" required>
                             </div>
-                            <div class="form-group">
-                                <label for="form-message">Message</label>
-                                <textarea id="form-message" name="Message" class="form-control" placeholder="Write your message here..." required></textarea>
+                            <div class="field">
+                                <label for="contactMessage">Message</label>
+                                <textarea id="contactMessage" name="message" class="textarea" placeholder="Write your message here…" required></textarea>
                             </div>
-                            <button type="submit" class="btn btn-primary form-submit">
-                                <i class="fas fa-paper-plane"></i> Send Message
-                            </button>
-                            <div class="form-status" id="formStatus"></div>
+                            <div class="form-foot">
+                                <button type="submit" class="btn btn-primary">
+                                    Send message
+                                    <svg class="icon" aria-hidden="true"><use href="#icon-send"></use></svg>
+                                </button>
+                                <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                            </div>
                         </form>
                     </div>
                 </div>
             </div>
         </section>
+
     </main>
 
     <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-logo">
-                    <span class="logo-code">&lt;/&gt;</span> Mahdi<span>.</span>
-                </div>
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#stats">Stats</a>
-                    <a href="#contact">Contact</a>
-                </div>
-                <div class="footer-socials">
-                    <a href="https://github.com/mahadihasan9" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="mailto:islammdmahadi942@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://t.me/mahadihasan099" target="_blank" rel="noopener noreferrer" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
-                    <a href="https://wa.me/+8801701902728" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://www.facebook.com/mahdibiniqbal999" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                </div>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="#home">Mahdi<span>.</span></a>
+                <p>Backend developer &amp; cybersecurity enthusiast building practical tools.</p>
             </div>
-            <div class="footer-copy">
-                &copy; <span id="year"></span> Mahdi Bin Iqbal
+
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="#about">About</a>
+                <a href="#recognition">Recognition</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="footer-socials" aria-label="Social links">
+                <a class="social-link" href="https://github.com/mahadihasan9" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+                </a>
+                <a class="social-link" href="mailto:islammdmahadi942@gmail.com" aria-label="Email" title="Email">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                </a>
+                <a class="social-link" href="https://t.me/mahadihasan099" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-send"></use></svg>
+                </a>
+                <a class="social-link" href="https://wa.me/+8801701902728" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg>
+                </a>
+                <a class="social-link" href="https://www.facebook.com/mahdibiniqbal999" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg>
+                </a>
             </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© <span id="year"></span> Mahdi Bin Iqbal</p>
+            <p>Built with vanilla HTML, CSS &amp; JS · Auto-updated via GitHub Actions</p>
         </div>
     </footer>
 
-    <button class="back-to-top" id="backToTop" aria-label="Back to top">
-        <i class="fas fa-chevron-up"></i>
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top">
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
     </button>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
