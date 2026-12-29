@@ -162,11 +162,21 @@
 
     /* ---------- Project filters ---------- */
     const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
-    const projectCards = Array.from(document.querySelectorAll('.project-card'));
+    let projectCards = Array.from(document.querySelectorAll('.project-card'));
 
     if (filterButtons.length && projectCards.length) {
         const getCategories = (card) => (card.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
         const projectsGrid = document.getElementById('projectsGrid');
+        let activeFilter = 'all';
+        let projectConfig = { exclude: [], projects: {} };
+
+        const getProjectOverride = (name) => {
+            const key = Object.keys(projectConfig.projects).find((repoName) => repoName.toLowerCase() === name.toLowerCase());
+            return key ? projectConfig.projects[key] : {};
+        };
+
+        const isExcludedRepo = (name) => projectConfig.exclude
+            .some((repoName) => String(repoName).toLowerCase() === name.toLowerCase());
 
         const getRepoSlug = (card) => {
             const githubLink = Array.from(card.querySelectorAll('a[href]'))
@@ -187,6 +197,153 @@
             return copy;
         };
 
+        const updateFilterCounts = () => {
+            filterButtons.forEach((btn) => {
+                const filter = btn.getAttribute('data-filter');
+                const countEl = btn.querySelector('.filter-count');
+                if (!countEl) return;
+
+                const eligibleCards = projectCards.filter((card) => !card.dataset.excluded);
+                const count = filter === 'all'
+                    ? eligibleCards.length
+                    : eligibleCards.filter((card) => getCategories(card).includes(filter)).length;
+                countEl.textContent = String(count);
+            });
+        };
+
+        const setProjectVisibility = (filter) => {
+            activeFilter = filter;
+            projectCards.forEach((card) => {
+                const show = !card.dataset.excluded
+                    && (filter === 'all' || getCategories(card).includes(filter));
+                card.hidden = !show;
+                if (show) card.classList.add('visible');
+            });
+            updateFilterCounts();
+        };
+
+        const makeRepoCard = (repo, override) => {
+            const name = String(repo.name || '').trim();
+            const url = String(repo.htmlUrl || '');
+            if (!name || !/^https:\/\/github\.com\/mahadihasan9\/[^/?#]+$/i.test(url)) return null;
+
+            const topics = Array.isArray(repo.topics) ? repo.topics.map((topic) => String(topic).toLowerCase()) : [];
+            const topicText = topics.join(' ');
+            const category = [
+                ['android', /android|kotlin/],
+                ['kernel', /kernel|apatch|root/],
+                ['iot', /esp32|arduino|iot|embedded/],
+                ['themes', /theme|grub|ventoy/],
+                ['extension', /vscode|vs-code|visual-studio-code/],
+                ['backend', /backend|api|web|flask|fastapi/]
+            ].find(([, pattern]) => pattern.test(topicText))?.[0] || 'other';
+            const validCategories = new Set(filterButtons.map((btn) => btn.getAttribute('data-filter')).filter((filter) => filter && filter !== 'all'));
+            const finalCategory = validCategories.has(override.category) ? override.category : category;
+
+            const card = document.createElement('article');
+            card.className = 'card project-card reveal visible';
+            card.dataset.category = finalCategory;
+            card.dataset.generatedRepo = 'true';
+
+            const top = document.createElement('div');
+            top.className = 'project-top';
+            const iconWrap = document.createElement('div');
+            iconWrap.className = 'project-icon';
+            const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            icon.classList.add('icon');
+            icon.setAttribute('aria-hidden', 'true');
+            const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+            use.setAttribute('href', '#icon-github');
+            icon.appendChild(use);
+            iconWrap.appendChild(icon);
+
+            const links = document.createElement('div');
+            links.className = 'project-links';
+            const githubLink = document.createElement('a');
+            githubLink.href = url;
+            githubLink.target = '_blank';
+            githubLink.rel = 'noopener noreferrer';
+            githubLink.setAttribute('aria-label', `${name} source on GitHub`);
+            githubLink.title = 'View source on GitHub';
+            githubLink.appendChild(icon.cloneNode(true));
+            links.appendChild(githubLink);
+            top.append(iconWrap, links);
+
+            const title = document.createElement('h3');
+            title.className = 'project-title';
+            title.textContent = name;
+
+            const description = document.createElement('p');
+            description.className = 'project-desc';
+            description.textContent = String(override.description || repo.description || 'No description provided.');
+
+            const tags = document.createElement('div');
+            tags.className = 'project-tags';
+            [repo.language, `★ ${Number(repo.stars) || 0}`].filter(Boolean).forEach((label, index) => {
+                const badge = document.createElement('span');
+                badge.className = index === 0 ? 'badge badge-accent' : 'badge';
+                badge.textContent = String(label);
+                tags.appendChild(badge);
+            });
+
+            const actions = document.createElement('div');
+            actions.className = 'project-actions';
+            const source = document.createElement('a');
+            source.href = url;
+            source.target = '_blank';
+            source.rel = 'noopener noreferrer';
+            source.className = 'btn btn-outline btn-sm';
+            source.appendChild(icon.cloneNode(true));
+            source.append(' Source');
+            actions.appendChild(source);
+
+            card.append(top, title, description, tags, actions);
+            return card;
+        };
+
+        const renderGitHubProjects = (repositories) => {
+            if (!projectsGrid || !Array.isArray(repositories)) return;
+
+            projectsGrid.querySelectorAll('[data-generated-repo="true"]').forEach((card) => card.remove());
+            const visibleRepos = repositories.filter((repo) => !isExcludedRepo(String(repo.name || '')));
+            const repoByName = new Map(visibleRepos.map((repo) => [String(repo.name || '').toLowerCase(), repo]));
+            const allowedRepos = new Set(repoByName.keys());
+            const existingRepos = new Set();
+            projectCards.forEach((card) => {
+                const slug = getRepoSlug(card);
+                if (!slug) {
+                    card.dataset.excluded = 'true';
+                    card.hidden = true;
+                    return;
+                }
+                if (allowedRepos.has(slug)) {
+                    existingRepos.add(slug);
+                    delete card.dataset.excluded;
+                    const repo = repoByName.get(slug);
+                    const override = getProjectOverride(repo.name);
+                    const description = card.querySelector('.project-desc');
+                    if (description) {
+                        description.textContent = String(override.description || repo.description || 'No description provided.');
+                    }
+                    const categories = new Set(filterButtons.map((btn) => btn.getAttribute('data-filter')).filter((filter) => filter && filter !== 'all'));
+                    if (categories.has(override.category)) card.dataset.category = override.category;
+                } else {
+                    card.dataset.excluded = 'true';
+                    card.hidden = true;
+                }
+            });
+
+            visibleRepos.forEach((repo) => {
+                const slug = String(repo.name || '').toLowerCase();
+                if (existingRepos.has(slug)) return;
+                const card = makeRepoCard(repo, getProjectOverride(repo.name));
+                if (card) projectsGrid.appendChild(card);
+            });
+
+            projectCards = Array.from(projectsGrid.querySelectorAll('.project-card'));
+            setProjectVisibility(activeFilter);
+        };
+
         const applyPinnedProjectOrder = (pinnedRepos) => {
             if (!projectsGrid || !Array.isArray(pinnedRepos)) return;
 
@@ -196,7 +353,7 @@
             const pinnedCards = [];
             const remainingCards = [];
 
-            projectCards.forEach((card) => {
+            projectCards.filter((card) => !card.dataset.excluded).forEach((card) => {
                 const index = pinned.indexOf(getRepoSlug(card));
                 if (index >= 0) pinnedCards[index] = card;
                 else remainingCards.push(card);
@@ -210,22 +367,24 @@
         };
 
         window.applyPinnedProjectOrder = applyPinnedProjectOrder;
-
-        filterButtons.forEach((btn) => {
-            const filter = btn.getAttribute('data-filter');
-            const countEl = btn.querySelector('.filter-count');
-            if (!countEl) return;
-
-            const count = filter === 'all'
-                ? projectCards.length
-                : projectCards.filter((card) => getCategories(card).includes(filter)).length;
-
-            countEl.textContent = String(count);
-        });
+        window.renderGitHubProjects = renderGitHubProjects;
+        window.setProjectConfig = (config) => {
+            if (!config || typeof config !== 'object' || Array.isArray(config)) {
+                throw new Error('Project overrides must be a JSON object.');
+            }
+            projectConfig = {
+                exclude: Array.isArray(config.exclude) ? config.exclude.filter((name) => typeof name === 'string') : [],
+                projects: config.projects && typeof config.projects === 'object' && !Array.isArray(config.projects)
+                    ? Object.fromEntries(Object.entries(config.projects).filter(([, value]) => value && typeof value === 'object' && !Array.isArray(value)))
+                    : {}
+            };
+        };
+        setProjectVisibility(activeFilter);
 
         filterButtons.forEach((btn) => {
             btn.addEventListener('click', () => {
                 const filter = btn.getAttribute('data-filter') || 'all';
+                setProjectVisibility(filter);
 
                 filterButtons.forEach((other) => {
                     const active = other === btn;
@@ -233,21 +392,13 @@
                     other.setAttribute('aria-pressed', String(active));
                 });
 
-                projectCards.forEach((card) => {
-                    const show = filter === 'all' || getCategories(card).includes(filter);
-                    card.hidden = !show;
-
-                    if (show) {
-                        card.classList.add('visible');
-                        if (!prefersReducedMotion) {
-                            card.classList.remove('is-filtering');
-                            void card.offsetWidth;
-                            card.classList.add('is-filtering');
-                        }
-                    } else {
+                if (!prefersReducedMotion) {
+                    projectCards.filter((card) => !card.hidden).forEach((card) => {
                         card.classList.remove('is-filtering');
-                    }
-                });
+                        void card.offsetWidth;
+                        card.classList.add('is-filtering');
+                    });
+                }
             });
         });
     }
@@ -432,11 +583,13 @@
 
             setStat('ghRepos', user.publicRepos ?? user.public_repos ?? 0);
             setStat('ghFollowers', user.followers ?? 0);
-            setStat('ghFollowing', user.following ?? 0);
             setStat('ghStars', user.totalStars ?? user.stars ?? 0);
 
             renderLanguages(data.languages || []);
             setUpdated(data.generatedAt || data.cachedAt);
+            if (Array.isArray(data.repositories) && typeof window.renderGitHubProjects === 'function') {
+                window.renderGitHubProjects(data.repositories);
+            }
             if (Array.isArray(data.pinnedRepos) && typeof window.applyPinnedProjectOrder === 'function') {
                 window.applyPinnedProjectOrder(data.pinnedRepos);
             }
@@ -505,10 +658,20 @@
                 user: {
                     publicRepos: user.public_repos ?? 0,
                     followers: user.followers ?? 0,
-                    following: user.following ?? 0,
                     totalStars: repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0)
                 },
-                languages: languageCounts(repos)
+                languages: languageCounts(repos),
+                repositories: repos
+                    .filter((repo) => !repo.private && (!repo.fork || repo.full_name?.toLowerCase() === `${GH_USER}/hex-to-any`.toLowerCase()))
+                    .map((repo) => ({
+                        name: repo.name,
+                        description: repo.description,
+                        htmlUrl: repo.html_url,
+                        language: repo.language,
+                        stars: repo.stargazers_count || 0,
+                        topics: Array.isArray(repo.topics) ? repo.topics : [],
+                        homepage: repo.homepage || ''
+                    }))
             };
         };
 
@@ -541,22 +704,31 @@
                 user: {
                     publicRepos: repos.length,
                     followers: followers ?? cached?.user?.followers ?? 0,
-                    following: cached?.user?.following ?? 0,
                     totalStars: totalStars ?? repos.reduce((sum, repo) => sum + (repo.stars || 0), 0)
                 },
-                languages: cached?.languages || []
+                languages: cached?.languages || [],
+                pinnedRepos: cached?.pinnedRepos || [],
+                repositories: cached?.repositories || []
             };
         };
 
         const showUnavailable = () => {
             setStat('ghRepos', '—');
             setStat('ghFollowers', '—');
-            setStat('ghFollowing', '—');
             setStat('ghStars', '—');
             renderLanguages([]);
         };
 
         const loadStats = async () => {
+            try {
+                const configRes = await fetchWithTimeout(`project-overrides.json?ts=${Date.now()}`, { cache: 'no-store' });
+                if (!configRes.ok) throw new Error(`Project overrides request failed (${configRes.status})`);
+                const config = await configRes.json();
+                if (typeof window.setProjectConfig === 'function') window.setProjectConfig(config);
+            } catch (error) {
+                console.error('Unable to load project overrides:', error);
+            }
+
             // 1) Same-origin snapshot kept fresh by the scheduled GitHub Action.
             try {
                 const res = await fetchWithTimeout(`github-stats.json?ts=${Date.now()}`, { cache: 'no-store' });

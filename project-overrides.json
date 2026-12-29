@@ -1,0 +1,14 @@
+{
+  "exclude": [
+    "mahadihasan9",
+    "tmp"
+  ],
+  "projects": {
+    "Personal-group-chat": {
+      "category": "backend"
+    },
+    "Personal-group-chat-pro": {
+      "category": "backend"
+    }
+  }
+}

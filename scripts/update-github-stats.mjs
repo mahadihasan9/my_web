@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 const USER = process.env.GH_USER || 'mahadihasan9';
 const API = 'https://api.github.com';
 const OUTPUT = new URL('../github-stats.json', import.meta.url);
+const PROJECT_CONFIG = new URL('../project-overrides.json', import.meta.url);
 const DRY_RUN = process.argv.includes('--dry-run');
 
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
@@ -59,6 +60,10 @@ async function readExisting() {
     } catch (e) {
         return null;
     }
+}
+
+async function readProjectConfig() {
+    return JSON.parse(await readFile(PROJECT_CONFIG, 'utf8'));
 }
 
 function topLanguages(repos) {
@@ -142,23 +147,37 @@ function existingPinnedFallback(repos) {
     return (repos || []).slice(0, 6).map((repo) => repo.name).filter(Boolean);
 }
 
-async function fromGitHubApi() {
+async function fromGitHubApi(config) {
     const [user, repos] = await Promise.all([
         request(`${API}/users/${USER}`),
         fetchRepos()
     ]);
     const pinnedRepos = await fetchPinnedRepos(repos);
+    const excluded = new Set((Array.isArray(config.exclude) ? config.exclude : []).map((name) => String(name).toLowerCase()));
+    const portfolioRepos = repos
+        .filter((repo) => !repo.private
+            && !excluded.has(String(repo.name).toLowerCase())
+            && (!repo.fork || repo.full_name?.toLowerCase() === `${USER}/hex-to-any`.toLowerCase()))
+        .map((repo) => ({
+            name: repo.name,
+            description: repo.description,
+            htmlUrl: repo.html_url,
+            language: repo.language,
+            stars: repo.stargazers_count || 0,
+            topics: Array.isArray(repo.topics) ? repo.topics : [],
+            homepage: repo.homepage || ''
+        }));
 
     return {
         user: {
             login: user.login || USER,
             publicRepos: user.public_repos ?? repos.length,
             followers: user.followers ?? 0,
-            following: user.following ?? 0,
             totalStars: repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0)
         },
         languages: topLanguages(repos),
-        pinnedRepos
+        pinnedRepos,
+        repositories: portfolioRepos
     };
 }
 
@@ -189,21 +208,22 @@ async function fromFallbackApis(existing) {
             login: USER,
             publicRepos: repos.length,
             followers: followers ?? existing?.user?.followers ?? 0,
-            following: existing?.user?.following ?? 0,
             totalStars: totalStars ?? repos.reduce((sum, repo) => sum + (repo.stars || 0), 0)
         },
         // ungh does not expose languages, so keep the last known breakdown.
         languages: existing?.languages || [],
-        pinnedRepos: existing?.pinnedRepos || []
+        pinnedRepos: existing?.pinnedRepos || [],
+        repositories: existing?.repositories || []
     };
 }
 
 async function main() {
     const existing = await readExisting();
+    const projectConfig = await readProjectConfig();
 
     let stats;
     try {
-        stats = await fromGitHubApi();
+        stats = await fromGitHubApi(projectConfig);
     } catch (error) {
         console.warn(`GitHub API failed (${error.message}); using fallback sources.`);
         try {
@@ -220,7 +240,8 @@ async function main() {
     const unchanged = existing
         && JSON.stringify(existing.user) === JSON.stringify(stats.user)
         && JSON.stringify(existing.languages) === JSON.stringify(stats.languages)
-        && JSON.stringify(existing.pinnedRepos || []) === JSON.stringify(stats.pinnedRepos || []);
+        && JSON.stringify(existing.pinnedRepos || []) === JSON.stringify(stats.pinnedRepos || [])
+        && JSON.stringify(existing.repositories || []) === JSON.stringify(stats.repositories || []);
 
     if (unchanged) {
         console.log('GitHub stats are unchanged; nothing to write.');

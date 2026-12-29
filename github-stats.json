@@ -1,10 +1,9 @@
 {
-  "generatedAt": "2026-12-29T14:38:32.260Z",
+  "generatedAt": "2026-12-29T14:53:47.525Z",
   "user": {
     "login": "mahadihasan9",
     "publicRepos": 35,
     "followers": 7,
-    "following": 0,
     "totalStars": 32
   },
   "languages": [
@@ -40,5 +39,261 @@
     "ESP32TelegramBot",
     "android-native-imgui",
     "nb9-hook"
+  ],
+  "repositories": [
+    {
+      "name": "ESP32TelegramBot",
+      "description": "Simple Telegram bot library for ESP32 with memory-optimized JSON parsing.",
+      "htmlUrl": "https://github.com/mahadihasan9/ESP32TelegramBot",
+      "language": "C++",
+      "stars": 5,
+      "topics": [],
+      "homepage": ""
+    },
+    {
+      "name": "android-native-imgui",
+      "description": "Root-only native Android Dear ImGui overlay executable — no APK/Java. evdev touch, on-screen keyboard, KittyMemoryEx/Keystone patching, unityscan IL2CPP scanner + method invoke, HTTP/HTTPS, media playback, Noto language fonts.",
+      "htmlUrl": "https://github.com/mahadihasan9/android-native-imgui",
+      "language": "C++",
+      "stars": 6,
+      "topics": [
+        "android",
+        "android-native-imgui",
+        "hooking",
+        "imgui",
+        "imgui-menu",
+        "libil2cpp",
+        "memory-hacking",
+        "memory-hooking",
+        "memory-patching",
+        "mod-menu-ui",
+        "ndk-build",
+        "overlay",
+        "reverse-enginnering",
+        "root",
+        "unity"
+      ],
+      "homepage": ""
+    },
+    {
+      "name": "nb9-hook",
+      "description": "memory read/write and injection driver(RT/QX) for android (Linux kernel 4.19.325)",
+      "htmlUrl": "https://github.com/mahadihasan9/nb9-hook",
+      "language": "C",
+      "stars": 2,
+      "topics": [
+        "android",
+        "android-kernel",
+        "android-kernel-module",
+        "driver",
+        "hooks",
+        "kernel",
+        "kernel-module"
+      ],
+      "homepage": ""
+    },
+    {
+      "name": "earth-kernel-fix-apatch",
+      "description": "APatch-ready Linux 4.19 kernel for Xiaomi earth (Redmi 12C / POCO C55) on LineageOS 24, with optional Droidspaces container support.",
+      "htmlUrl": "https://github.com/mahadihasan9/earth-kernel-fix-apatch",
+      "language": "C",
+      "stars": 3,
+      "topics": [
+        "android",
+        "apatch",
+        "docker",
+        "kernel",
+        "kernelsu",
+        "lineageos",
+        "linux-kernel",
+        "magisk"
+      ],
+      "homepage": ""
+    },
+    {
+      "name": "IronWill",
+      "description": "Iron Will combines a live streak counter, progressive goals, motivational insights, history tracking, and privacy features to support long-term personal growth.",
+      "htmlUrl": "https://github.com/mahadihasan9/IronWill",
+      "language": "Kotlin",
+      "stars": 3,
+      "topics": [
+        "android",
+        "android-app",
+        "android-application",
+        "habit-tracker",
+        "habit-tracking",
+        "habits",
+        "iron-will"
+      ],
+      "homepage": ""
+    },
+    {
+      "name": "aurora-boot-themes",
+      "description": "Anime-inspired boot themes for GRUB 2 and Ventoy, with safe installers, previews, and automated theme builds.",
+      "htmlUrl": "https://github.com/mahadihasan9/aurora-boot-themes",
+      "language": "Python",
+      "stars": 6,
+      "topics": [
+        "anime",
+        "beautiful-theme",
+        "grub",
+        "grub-theme",
+        "linux-grub",
+        "theme",
+        "ventoy",
+        "ventoy-theme"
+      ],
+      "homepage": ""
+    },
+    {
+      "name": "indexOfArray",
+      "description": "indexed array values on hover for C, C++, Python.",
+      "htmlUrl": "https://github.com/mahadihasan9/indexOfArray",
+      "language": "TypeScript",
+      "stars": 1,
+      "topics": [
+        "c",
+        "cpp",
+        "python",
+        "vscode",
+        "vscode-extension"
+      ],
+      "homepage": ""
+    },
+    {
+      "name": "hex-to-any",
+      "description": "Hex, decimal, binary, octal, IEEE 754 float and ASCII — on hover, replace in place.",
+      "htmlUrl": "https://github.com/mahadihasan9/hex-to-any",
+      "language": "TypeScript",
+      "stars": 1,
+      "topics": [
+        "binary",
+        "hexadecimal",
+        "vscode",
+        "vscode-extension"
+      ],
+      "homepage": ""
+    },
+    {
+      "name": "MW305RControl",
+      "description": "A native Android control panel for the MERCUSYS / TP-Link MW305R router, written in Kotlin with Jetpack Compose. It talks directly to the router's own TDDP web API — no browser, no WebView, no cloud service.",
+      "htmlUrl": "https://github.com/mahadihasan9/MW305RControl",
+      "language": "Kotlin",
+      "stars": 1,
+      "topics": [
+        "android-app",
+        "android-application",
+        "controller",
+        "router",
+        "security",
+        "wifi",
+        "wifi-network",
+        "wifi-security"
+      ],
+      "homepage": ""
+    },
+    {
+      "name": "build-apk-in-termux",
+      "description": "Build and install Android APKs entirely from Termux -- no Android Studio, no computer, just your phone",
+      "htmlUrl": "https://github.com/mahadihasan9/build-apk-in-termux",
+      "language": "Makefile",
+      "stars": 2,
+      "topics": [
+        "android",
+        "android-app",
+        "apk-build",
+        "cpp",
+        "java",
+        "linux",
+        "ndk-build",
+        "sdk-android",
+        "termux",
+        "termux-tool"
+      ],
+      "homepage": ""
+    },
+    {
+      "name": "Osman_Hadi",
+      "description": "Python library for Osman Hadi Bhai",
+      "htmlUrl": "https://github.com/mahadihasan9/Osman_Hadi",
+      "language": "Python",
+      "stars": 1,
+      "topics": [],
+      "homepage": ""
+    },
+    {
+      "name": "cryzen",
+      "description": "python encryption  library ",
+      "htmlUrl": "https://github.com/mahadihasan9/cryzen",
+      "language": "Python",
+      "stars": 1,
+      "topics": [],
+      "homepage": ""
+    },
+    {
+      "name": "FastAPI_project",
+      "description": null,
+      "htmlUrl": "https://github.com/mahadihasan9/FastAPI_project",
+      "language": "Python",
+      "stars": 0,
+      "topics": [
+        "fastapi",
+        "website"
+      ],
+      "homepage": ""
+    },
+    {
+      "name": "my_web",
+      "description": null,
+      "htmlUrl": "https://github.com/mahadihasan9/my_web",
+      "language": "HTML",
+      "stars": 0,
+      "topics": [],
+      "homepage": ""
+    },
+    {
+      "name": "small-video-sharing-website",
+      "description": "ProtectedTube: A Two-Tier Photo and Video Gallery",
+      "htmlUrl": "https://github.com/mahadihasan9/small-video-sharing-website",
+      "language": "Python",
+      "stars": 0,
+      "topics": [
+        "video",
+        "video-streaming"
+      ],
+      "homepage": ""
+    },
+    {
+      "name": "Personal-group-chat",
+      "description": "A simple, lightweight, and mobile-responsive group chat system built with Python Flask. This project is ideal for private, small-scale communication among friends, featuring file-based storage and easy deployment via Termux and Cloudflare Tunnel.",
+      "htmlUrl": "https://github.com/mahadihasan9/Personal-group-chat",
+      "language": "HTML",
+      "stars": 0,
+      "topics": [
+        "group",
+        "messages",
+        "messaging",
+        "messenger"
+      ],
+      "homepage": ""
+    },
+    {
+      "name": "WoW-game-for-telegram",
+      "description": "WoW is an open-source, Python-based Telegram RPG game bot where players can hunt animals, build their own zoo, battle with others, play mini-games, earn rewards, and compete on leaderboards — all inside Telegram. Designed for fun, scalability, and easy customization for developers.",
+      "htmlUrl": "https://github.com/mahadihasan9/WoW-game-for-telegram",
+      "language": "Python",
+      "stars": 0,
+      "topics": [],
+      "homepage": ""
+    },
+    {
+      "name": "Personal-group-chat-pro",
+      "description": "> Personal Group Chat Pro is a lightweight real-time group chat application built with Python and Flask-SocketIO. It allows users to communicate instantly within private groups using a simple web interface, optimized for local network or personal use.",
+      "htmlUrl": "https://github.com/mahadihasan9/Personal-group-chat-pro",
+      "language": "HTML",
+      "stars": 0,
+      "topics": [],
+      "homepage": ""
+    }
   ]
 }
