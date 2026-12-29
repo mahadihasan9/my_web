@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-29T10:30:27.046Z",
+  "generatedAt": "2026-12-29T14:38:32.260Z",
   "user": {
     "login": "mahadihasan9",
     "publicRepos": 35,
     "followers": 7,
     "following": 0,
-    "totalStars": 31
+    "totalStars": 32
   },
   "languages": [
     {
@@ -32,5 +32,13 @@
       "name": "TypeScript",
       "count": 1
     }
+  ],
+  "pinnedRepos": [
+    "aurora-boot-themes",
+    "IronWill",
+    "earth-kernel-fix-apatch",
+    "ESP32TelegramBot",
+    "android-native-imgui",
+    "nb9-hook"
   ]
 }

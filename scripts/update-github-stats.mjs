@@ -93,11 +93,61 @@ async function fetchRepos() {
     return repos;
 }
 
+async function fetchPinnedRepos(repos) {
+    if (token) {
+        try {
+            const res = await fetch(`${API}/graphql`, {
+                method: 'POST',
+                headers: githubHeaders,
+                body: JSON.stringify({
+                    query: 'query($login:String!) { user(login:$login) { pinnedItems(first:6, types:[REPOSITORY]) { nodes { ... on Repository { name } } } } }',
+                    variables: { login: USER }
+                })
+            });
+
+            if (res.ok) {
+                const payload = await res.json();
+                const nodes = payload?.data?.user?.pinnedItems?.nodes;
+                if (Array.isArray(nodes)) {
+                    const names = nodes.map((node) => node?.name).filter(Boolean).slice(0, 6);
+                    if (names.length) return names;
+                }
+            }
+        } catch (error) {
+            console.warn(`Pinned repository query failed (${error.message}); trying profile page.`);
+        }
+    }
+
+    try {
+        const res = await fetch(`https://github.com/${USER}`, { headers: publicHeaders });
+        if (res.ok) {
+            const html = await res.text();
+            const names = [];
+            const pattern = new RegExp(`href="/${USER}/([^/"?#]+)"`, 'gi');
+            let match;
+            while ((match = pattern.exec(html)) && names.length < 6) {
+                const name = match[1];
+                if (name && name !== `${USER}` && !names.includes(name)) names.push(name);
+            }
+            if (names.length) return names;
+        }
+    } catch (error) {
+        console.warn(`Pinned repository profile scrape failed (${error.message}).`);
+    }
+
+    return existingPinnedFallback(repos);
+}
+
+function existingPinnedFallback(repos) {
+    return (repos || []).slice(0, 6).map((repo) => repo.name).filter(Boolean);
+}
+
 async function fromGitHubApi() {
     const [user, repos] = await Promise.all([
         request(`${API}/users/${USER}`),
         fetchRepos()
     ]);
+    const pinnedRepos = await fetchPinnedRepos(repos);
 
     return {
         user: {
@@ -107,7 +157,8 @@ async function fromGitHubApi() {
             following: user.following ?? 0,
             totalStars: repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0)
         },
-        languages: topLanguages(repos)
+        languages: topLanguages(repos),
+        pinnedRepos
     };
 }
 
@@ -142,7 +193,8 @@ async function fromFallbackApis(existing) {
             totalStars: totalStars ?? repos.reduce((sum, repo) => sum + (repo.stars || 0), 0)
         },
         // ungh does not expose languages, so keep the last known breakdown.
-        languages: existing?.languages || []
+        languages: existing?.languages || [],
+        pinnedRepos: existing?.pinnedRepos || []
     };
 }
 
@@ -167,7 +219,8 @@ async function main() {
 
     const unchanged = existing
         && JSON.stringify(existing.user) === JSON.stringify(stats.user)
-        && JSON.stringify(existing.languages) === JSON.stringify(stats.languages);
+        && JSON.stringify(existing.languages) === JSON.stringify(stats.languages)
+        && JSON.stringify(existing.pinnedRepos || []) === JSON.stringify(stats.pinnedRepos || []);
 
     if (unchanged) {
         console.log('GitHub stats are unchanged; nothing to write.');

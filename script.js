@@ -166,6 +166,50 @@
 
     if (filterButtons.length && projectCards.length) {
         const getCategories = (card) => (card.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
+        const projectsGrid = document.getElementById('projectsGrid');
+
+        const getRepoSlug = (card) => {
+            const githubLink = Array.from(card.querySelectorAll('a[href]'))
+                .map((link) => link.getAttribute('href'))
+                .find((href) => /^https?:\/\/github\.com\/[^/]+\/[^/?#]+/i.test(href || ''));
+
+            if (!githubLink) return '';
+            const match = githubLink.match(/github\.com\/[^/]+\/([^/?#]+)/i);
+            return match ? decodeURIComponent(match[1]).toLowerCase() : '';
+        };
+
+        const shuffle = (items) => {
+            const copy = [...items];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        };
+
+        const applyPinnedProjectOrder = (pinnedRepos) => {
+            if (!projectsGrid || !Array.isArray(pinnedRepos)) return;
+
+            const pinned = pinnedRepos
+                .map((name) => String(name || '').trim().toLowerCase())
+                .filter(Boolean);
+            const pinnedCards = [];
+            const remainingCards = [];
+
+            projectCards.forEach((card) => {
+                const index = pinned.indexOf(getRepoSlug(card));
+                if (index >= 0) pinnedCards[index] = card;
+                else remainingCards.push(card);
+            });
+
+            const orderedCards = [
+                ...pinnedCards.filter(Boolean),
+                ...shuffle(remainingCards)
+            ];
+            orderedCards.forEach((card) => projectsGrid.appendChild(card));
+        };
+
+        window.applyPinnedProjectOrder = applyPinnedProjectOrder;
 
         filterButtons.forEach((btn) => {
             const filter = btn.getAttribute('data-filter');
@@ -393,6 +437,9 @@
 
             renderLanguages(data.languages || []);
             setUpdated(data.generatedAt || data.cachedAt);
+            if (Array.isArray(data.pinnedRepos) && typeof window.applyPinnedProjectOrder === 'function') {
+                window.applyPinnedProjectOrder(data.pinnedRepos);
+            }
         };
 
         const cacheStats = (data) => {
