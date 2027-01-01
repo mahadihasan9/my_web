@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-29T14:53:47.525Z",
+  "generatedAt": "2027-01-01T16:25:22.016Z",
   "user": {
     "login": "mahadihasan9",
-    "publicRepos": 35,
+    "publicRepos": 36,
     "followers": 7,
     "totalStars": 32
   },
@@ -146,17 +146,20 @@
       "homepage": ""
     },
     {
-      "name": "indexOfArray",
-      "description": "indexed array values on hover for C, C++, Python.",
-      "htmlUrl": "https://github.com/mahadihasan9/indexOfArray",
-      "language": "TypeScript",
+      "name": "MW305RControl",
+      "description": "A native Android control panel for the MERCUSYS / TP-Link MW305R router, written in Kotlin with Jetpack Compose. It talks directly to the router's own TDDP web API — no browser, no WebView, no cloud service.",
+      "htmlUrl": "https://github.com/mahadihasan9/MW305RControl",
+      "language": "Kotlin",
       "stars": 1,
       "topics": [
-        "c",
-        "cpp",
-        "python",
-        "vscode",
-        "vscode-extension"
+        "android-app",
+        "android-application",
+        "controller",
+        "router",
+        "security",
+        "wifi",
+        "wifi-network",
+        "wifi-security"
       ],
       "homepage": ""
     },
@@ -175,21 +178,36 @@
       "homepage": ""
     },
     {
-      "name": "MW305RControl",
-      "description": "A native Android control panel for the MERCUSYS / TP-Link MW305R router, written in Kotlin with Jetpack Compose. It talks directly to the router's own TDDP web API — no browser, no WebView, no cloud service.",
-      "htmlUrl": "https://github.com/mahadihasan9/MW305RControl",
-      "language": "Kotlin",
+      "name": "indexOfArray",
+      "description": "indexed array values on hover for C, C++, Python.",
+      "htmlUrl": "https://github.com/mahadihasan9/indexOfArray",
+      "language": "TypeScript",
       "stars": 1,
       "topics": [
-        "android-app",
-        "android-application",
-        "controller",
-        "router",
-        "security",
-        "wifi",
-        "wifi-network",
-        "wifi-security"
+        "c",
+        "cpp",
+        "python",
+        "vscode",
+        "vscode-extension"
       ],
+      "homepage": ""
+    },
+    {
+      "name": "cryzen",
+      "description": "python encryption  library ",
+      "htmlUrl": "https://github.com/mahadihasan9/cryzen",
+      "language": "Python",
+      "stars": 1,
+      "topics": [],
+      "homepage": ""
+    },
+    {
+      "name": "Osman_Hadi",
+      "description": "Python library for Osman Hadi Bhai",
+      "htmlUrl": "https://github.com/mahadihasan9/Osman_Hadi",
+      "language": "Python",
+      "stars": 1,
+      "topics": [],
       "homepage": ""
     },
     {
@@ -210,24 +228,6 @@
         "termux",
         "termux-tool"
       ],
-      "homepage": ""
-    },
-    {
-      "name": "Osman_Hadi",
-      "description": "Python library for Osman Hadi Bhai",
-      "htmlUrl": "https://github.com/mahadihasan9/Osman_Hadi",
-      "language": "Python",
-      "stars": 1,
-      "topics": [],
-      "homepage": ""
-    },
-    {
-      "name": "cryzen",
-      "description": "python encryption  library ",
-      "htmlUrl": "https://github.com/mahadihasan9/cryzen",
-      "language": "Python",
-      "stars": 1,
-      "topics": [],
       "homepage": ""
     },
     {
