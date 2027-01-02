@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2027-01-02T11:08:18.591Z",
+  "generatedAt": "2027-01-02T17:57:02.546Z",
   "user": {
     "login": "mahadihasan9",
-    "publicRepos": 37,
-    "followers": 7,
-    "totalStars": 32
+    "publicRepos": 38,
+    "followers": 8,
+    "totalStars": 34
   },
   "languages": [
     {
@@ -28,7 +28,7 @@
       "count": 2
     },
     {
-      "name": "TypeScript",
+      "name": "Makefile",
       "count": 1
     }
   ],
@@ -42,12 +42,23 @@
   ],
   "repositories": [
     {
-      "name": "ESP32TelegramBot",
-      "description": "Simple Telegram bot library for ESP32 with memory-optimized JSON parsing.",
-      "htmlUrl": "https://github.com/mahadihasan9/ESP32TelegramBot",
-      "language": "C++",
-      "stars": 5,
-      "topics": [],
+      "name": "build-apk-in-termux",
+      "description": "Build and install Android APKs entirely from Termux -- no Android Studio, no computer, just your phone",
+      "htmlUrl": "https://github.com/mahadihasan9/build-apk-in-termux",
+      "language": "Makefile",
+      "stars": 3,
+      "topics": [
+        "android",
+        "android-app",
+        "apk-build",
+        "cpp",
+        "java",
+        "linux",
+        "ndk-build",
+        "sdk-android",
+        "termux",
+        "termux-tool"
+      ],
       "homepage": ""
     },
     {
@@ -55,7 +66,7 @@
       "description": "Root-only native Android Dear ImGui overlay executable — no APK/Java. evdev touch, on-screen keyboard, KittyMemoryEx/Keystone patching, unityscan IL2CPP scanner + method invoke, HTTP/HTTPS, media playback, Noto language fonts.",
       "htmlUrl": "https://github.com/mahadihasan9/android-native-imgui",
       "language": "C++",
-      "stars": 6,
+      "stars": 7,
       "topics": [
         "android",
         "android-native-imgui",
@@ -73,6 +84,15 @@
         "root",
         "unity"
       ],
+      "homepage": ""
+    },
+    {
+      "name": "ESP32TelegramBot",
+      "description": "Simple Telegram bot library for ESP32 with memory-optimized JSON parsing.",
+      "htmlUrl": "https://github.com/mahadihasan9/ESP32TelegramBot",
+      "language": "C++",
+      "stars": 5,
+      "topics": [],
       "homepage": ""
     },
     {
@@ -208,26 +228,6 @@
       "language": "Python",
       "stars": 1,
       "topics": [],
-      "homepage": ""
-    },
-    {
-      "name": "build-apk-in-termux",
-      "description": "Build and install Android APKs entirely from Termux -- no Android Studio, no computer, just your phone",
-      "htmlUrl": "https://github.com/mahadihasan9/build-apk-in-termux",
-      "language": "Makefile",
-      "stars": 2,
-      "topics": [
-        "android",
-        "android-app",
-        "apk-build",
-        "cpp",
-        "java",
-        "linux",
-        "ndk-build",
-        "sdk-android",
-        "termux",
-        "termux-tool"
-      ],
       "homepage": ""
     },
     {
